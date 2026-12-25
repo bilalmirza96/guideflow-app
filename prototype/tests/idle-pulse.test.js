@@ -60,9 +60,9 @@ const go = (page, name) => page.evaluate(n => {
       await go(page, 'home');
       await go(page, 'rotation');
       check(`${visit}: dot pulses on arrival`, (await dotState(page)).running === 1);
-      await page.waitForTimeout(7000);
+      await page.waitForTimeout(4600);
       const s = await dotState(page);
-      check(`${visit}: dot is at rest after 7s`, s.running === 0, s);
+      check(`${visit}: dot is at rest within 5s`, s.running === 0, s);
       check(`${visit}: resting dot is solid green`, s.solid, s);
     }
 
