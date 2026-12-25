@@ -25,11 +25,13 @@ function startServer() {
   const server = http.createServer((req, res) => {
     const [, host, file] = req.url.split('?')[0].match(/^\/(cdnjs|fonts|feed)\/(?:.*\/)?([^/]*)$/) || [];
     const cache = state.cdn === 'rubbish' ? 'no-store' : 'max-age=600';
-    const send = (type, body) => { res.writeHead(200, { 'content-type': type, 'cache-control': cache }); res.end(body); };
+    const cors = host && !(host === 'cdnjs' && /^nocors/.test(state.cdn)) ? { 'access-control-allow-origin': '*' } : {};
+    const send = (type, body) => { res.writeHead(200, { 'content-type': type, 'cache-control': cache, ...cors }); res.end(body); };
     if (host === 'feed') return send('application/json', '{"contents":"<rss/>"}');
     if (host) {
       state.requests.push(file);
       if (state.cdn === 'hang') return;
+      if (state.cdn === 'nocors-hang' && !req.headers.origin) return; // the plain <script> hangs
       if (state.cdn === 'refuse') return req.socket.destroy();
       if (host === 'fonts') return send('text/css', '');
       const body = state.cdn === 'rubbish' ? '<html>Sign in to Wi-Fi</html>' : STUBS[file];
@@ -37,7 +39,7 @@ function startServer() {
     }
     if (req.url !== '/') { res.writeHead(404); return res.end(); }
     let html = fs.readFileSync(APP, 'utf8');
-    for (const [key, origin] of Object.entries(HOSTS)) html = html.split(origin).join('/' + key);
+    for (const [key, origin] of Object.entries(HOSTS)) html = html.split(origin).join(`http://localhost:${server.address().port}/${key}`); // cross-origin to 127.0.0.1
     send('text/html; charset=utf-8', html);
   });
   return new Promise(resolve => server.listen(0, '127.0.0.1', () =>
@@ -63,7 +65,7 @@ const recordFrames = () => {
   })();
 };
 
-async function open(browser, server, cdn, delay = 0) {
+async function open(browser, server, cdn, { delay = 0, init } = {}) {
   Object.assign(server.state, { cdn, delay, requests: [] });
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
@@ -71,6 +73,7 @@ async function open(browser, server, cdn, delay = 0) {
   // A rubbish reply is a syntax error in the library itself, which the browser always reports.
   page.on('pageerror', e => { if (!(cdn === 'rubbish' && /Unexpected token '<'/.test(e.message))) page.errors.push(e.message); });
   await page.addInitScript(recordFrames);
+  if (init) await page.addInitScript(init);
   page.goto(server.url, { waitUntil: 'commit' }).catch(() => {});
   await page.waitForFunction(() => document.readyState !== 'loading', null, { timeout: 4000 }).catch(() => {});
   await page.waitForTimeout(100);
@@ -118,6 +121,25 @@ async function checkBrokenThenRecovered(browser, server, cdn, wait) {
   await page.context().close();
 }
 
+async function checkEverythingWorks(name, browser, server, cdn, init) {
+  const page = await open(browser, server, cdn, { init });
+  await go(page, 'rotation');
+  await page.waitForTimeout(800);
+  check(`${name}: rotation charts drawn`, await charts(page) === 6, await charts(page));
+  await go(page, 'home');
+  await page.waitForTimeout(500);
+  check(`${name}: podcast is live`, /Live episode/.test(await podcast(page)));
+  check(`${name}: deadlines shown`, await page.locator('#deadline-section .list-row').count() === 4);
+  await go(page, 'caselogs');
+  await page.waitForTimeout(300);
+  check(`${name}: case charts drawn`, await charts(page) === 9, await charts(page));
+  const download = page.waitForEvent('download', { timeout: 3000 }).catch(() => null);
+  await page.evaluate(() => { setTimeout(exportCasesCSV); });
+  check(`${name}: CSV export works`, await download !== null);
+  check(`${name}: no page errors`, page.errors.length === 0, page.errors);
+  await page.context().close();
+}
+
 (async () => {
   const server = await startServer();
   const browser = await chromium.launch();
@@ -138,7 +160,7 @@ async function checkBrokenThenRecovered(browser, server, cdn, wait) {
     await page.context().close();
 
     // Slow library: switch pages while it is on its way.
-    page = await open(browser, server, 'ok', 1500);
+    page = await open(browser, server, 'ok', { delay: 1500 });
     for (const name of ['rotation', 'caselogs', 'rotation', 'caselogs', 'rotation']) {
       await go(page, name);
       await page.waitForTimeout(120);
@@ -149,7 +171,7 @@ async function checkBrokenThenRecovered(browser, server, cdn, wait) {
     check('slow: no page errors', page.errors.length === 0, page.errors);
     await page.context().close();
 
-    page = await open(browser, server, 'ok', 1500);
+    page = await open(browser, server, 'ok', { delay: 1500 });
     await go(page, 'rotation');
     await page.waitForTimeout(150);
     await go(page, 'admin');
@@ -158,6 +180,20 @@ async function checkBrokenThenRecovered(browser, server, cdn, wait) {
     await go(page, 'rotation');
     await page.waitForTimeout(400);
     check('slow: charts drawn on return', await charts(page) === 6, await charts(page));
+    await page.context().close();
+
+    await checkEverythingWorks('no CORS header', browser, server, 'nocors');
+    await checkEverythingWorks('older browser', browser, server, 'ok', () => { delete AbortSignal.timeout; delete window.requestIdleCallback; });
+
+    // No CORS header, and then the plain <script> hangs: one timeout covers both.
+    page = await open(browser, server, 'nocors-hang');
+    await go(page, 'caselogs');
+    await page.evaluate(() => { setTimeout(exportCasesCSV); });
+    await page.waitForTimeout(5000);
+    check('no CORS + hang: slow export says so within 5s', /still preparing/i.test(await toasts(page)), await toasts(page));
+    await page.waitForTimeout(LIB_TIMEOUT - 4500);
+    check('no CORS + hang: export gives up after one timeout', /export unavailable/i.test(await toasts(page)), await toasts(page));
+    check('no CORS + hang: no page errors', page.errors.length === 0, page.errors);
     await page.context().close();
 
     await checkBrokenThenRecovered(browser, server, 'refuse', 300);
