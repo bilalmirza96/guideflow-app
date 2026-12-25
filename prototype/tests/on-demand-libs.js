@@ -107,6 +107,8 @@ async function checkBrokenThenRecovered(browser, server, cdn, wait) {
   check(`${cdn}: rotation charts recover`, await charts(page) === 6, await charts(page));
   check(`${cdn}: rotation charts marked built`, await page.evaluate(() => rotChartsBuilt));
   check(`${cdn}: deadlines recover`, await page.locator('#deadline-section .list-row').count() === 4);
+  await go(page, 'home'); // the only page that shows the feed
+  await page.waitForTimeout(500);
   check(`${cdn}: podcast recovers`, /Live episode/.test(await podcast(page)));
   await go(page, 'caselogs');
   await page.waitForTimeout(300);
