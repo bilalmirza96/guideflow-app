@@ -1,0 +1,8 @@
+// parser micro in page: json parse, RSSParser, DOMParser, score+sort; plus top5 parity
+const L=require('./lib');(async()=>{const cpu=+process.argv[2];for(const n of [100,300,700,1000]){const s=await L.start({items:n});const{b,p}=await L.launch(s,{cpu});await p.goto(s.url);await p.waitForTimeout(3000);
+const dom=L.V.dom(require('fs').readFileSync('@WORK@/trees/main/prototype/guideflow-app.html','utf8')).match(/const doc=new DOMParser[\s\S]*?items\.push\(o\)\}/)[0];
+const o=await p.evaluate(async({n,dom})=>{const txt=await(await fetch(BTK_PROXY)).text();const D=new Function('xml',dom+';return items');const r={j:[],x:[],d:[],s:[]};let A,B,xml;
+ for(let i=0;i<5;i++){let t=performance.now();xml=JSON.parse(txt).contents;r.j.push(performance.now()-t);t=performance.now();A=(await new RSSParser({customFields:{item:[['itunes:duration','duration'],['itunes:summary','summary'],['itunes:image','image']]}}).parseString(xml)).items;r.x.push(performance.now()-t);t=performance.now();B=D(xml);r.d.push(performance.now()-t);t=performance.now();rank(A,'Hepatobiliary');r.s.push(performance.now()-t)}
+ function rank(I,k){return I.map(i=>({...i,score:scoreEpisode(i.title,i.contentSnippet||i.summary,k)})).sort((a,b)=>b.score-a.score||new Date(b.pubDate)-new Date(a.pubDate)).slice(0,5).map(e=>[e.title,e.link,e.pubDate,e.duration,e.score])}
+ r.same=Object.keys(rotationKeywords).every(k=>JSON.stringify(rank(A,k))===JSON.stringify(rank(B,k)));return r},{n,dom});
+console.log('cpu'+cpu,n,'items raw',(s.st.raw/1048576).toFixed(2)+'MB gz',(s.st.gz/1048576).toFixed(2)+'MB | json',L.fmt(o.j),'RSSParser',L.fmt(o.x),'DOMParser',L.fmt(o.d),'score+sort',L.fmt(o.s),'top5 same:',o.same);await b.close();s.stop()}process.exit()})()

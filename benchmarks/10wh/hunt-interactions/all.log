@@ -1,0 +1,14 @@
+=== base n=5 cpu4
+nav caselogs                     5: 73 [52-99] js1.5 lay18 sty21 n3
+nav home                         5: 33 [29-49] js1.7 lay9 sty10 n3
+nav admin                        5: 39 [39-51] js1.3 lay7 sty8 n1
+submitCase                       5: 36 [31-46] js14.4 lay7 sty3 n1
+view->grid                       5: 15 [14-25] js1.1 lay3 sty2 n1
+adminUpload                      5: 16 [15-24] js3.2 lay2 sty2 n1
+=== base n=850 cpu4
+nav caselogs                     850: 359 [308-416] js7.1 lay145 sty95 n3
+nav home                         850: 257 [227-277] js7.7 lay87 sty77 n1
+nav admin                        850: 514 [479-612] js7.7 lay203 sty81 n1
+submitCase                       850: 150 [106-169] js12.1 lay21 sty3 n1
+view->grid                       850: 553 [535-606] js6.6 lay178 sty107 n1
+adminUpload                      850: 256 [218-300] js4.8 lay10 sty3 n1

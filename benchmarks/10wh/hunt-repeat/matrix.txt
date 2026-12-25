@@ -1,0 +1,16 @@
+main noED=0 - fresh_fast                     usable 93 [48-104] seen 93 v 11111  | email-decode.min.js
+main noED=0 - fresh_slow3g                   usable 663 [657-711] seen 663 v 11111  | email-decode.min.js
+main noED=0 - exp_fast                       usable 51 [43-78] seen 51 v 11111  | (cond) email-decode.min.js
+main noED=0 - exp_4g                         usable 441 [438-467] seen 441 v 11111  | (cond) email-decode.min.js
+main noED=0 - exp_slow3g                     usable 1073 [1060-1083] seen 1072 v 11111  | (cond) email-decode.min.js
+main noED=0 - newver_slow3g                  usable 1616 [1615-1626] seen 1616 v 222  | (cond) email-decode.min.js
+main noED=0 - fresh_hang                     usable never(6s) [never(6s)-never(6s)] seen never(6s) v 111  | email-decode.min.js
+main noED=0 - exp_hang                       usable never(6s) [never(6s)-never(6s)] seen never(6s) v  Timeout | (cond)
+main noED=0 - exp_offline                    usable never(6s) [never(6s)-never(6s)] seen never(6s) v  ERR_EMPTY_RESPONSE | (cond) (cond)
+main noED=0 - stall_newver                   usable never(6s) [never(6s)-never(6s)] seen never(6s) v   | (cond)
+merged noED=0 - fresh_fast                   usable 29 [27-35] seen 27 v 11111  | email-decode.min.js
+merged noED=0 - fresh_slow3g                 usable 628 [618-646] seen 159 v 11111  | email-decode.min.js
+merged noED=0 - exp_fast                     usable 33 [30-37] seen 32 v 11111  | (cond) email-decode.min.js
+merged noED=0 - exp_4g                       usable 396 [382-410] seen 297 v 11111  | (cond) email-decode.min.js
+merged noED=0 - exp_slow3g                   usable 1026 [1022-1040] seen 546 v 11111  | (cond) email-decode.min.js
+merged noED=0 - newver_slow3g                usable 1584 [1582-1601] seen 1013 v 222  | (cond) email-decode.min.js

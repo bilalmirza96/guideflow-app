@@ -1,0 +1,81 @@
+--- a
++++ b
+@@ -5,11 +5,12 @@
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ <title>GuideFlow</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com"/>
+-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/rss-parser/3.13.0/rss-parser.min.js"></script>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/date-fns/3.6.0/cdn.min.js"></script>
++<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
++<script>
++const LIB={chart:'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',rss:'https://cdnjs.cloudflare.com/ajax/libs/rss-parser/3.13.0/rss-parser.min.js',papa:'https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js',df:'https://cdnjs.cloudflare.com/ajax/libs/date-fns/3.6.0/cdn.min.js'},_lib={};
++function need(k){return _lib[k]||(_lib[k]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=LIB[k];s.onload=ok;s.onerror=()=>{delete _lib[k];s.remove();no(new Error('lib '+k))};document.head.appendChild(s)}))}
++addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(()=>{for(const k in LIB){const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=LIB[k];document.head.appendChild(l)}}));
++</script>
+ <!-- SECTION:styles START -->
+ <style>
+ [data-theme="dark"]{
+@@ -1893,7 +1894,6 @@
+ <div class="page" id="page-onboarding"></div>
+ <!-- SECTION:page:onboarding END -->
+ 
+-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+ <!-- SECTION:scripts START -->
+ <script>
+ const ALLOWED_DOMAINS=['arizona.edu','email.arizona.edu','surgery.arizona.edu'];
+@@ -1903,6 +1903,7 @@
+ const acgmeData=[{name:'Abdominal',min:250,logged:34},{name:'Alimentary Tract',min:180,logged:28},{name:'Laparoscopic',min:175,logged:30},{name:'Endoscopy',min:85,logged:22},{name:'Vascular',min:50,logged:8},{name:'Trauma',min:50,logged:9},{name:'Surgical Crit Care',min:40,logged:12},{name:'Breast',min:40,logged:6},{name:'Skin / Soft Tissue',min:25,logged:11},{name:'Head & Neck',min:25,logged:5},{name:'Thoracic',min:20,logged:2},{name:'Pediatric',min:20,logged:4},{name:'Endocrine',min:15,logged:4},{name:'Plastic',min:10,logged:2}];
+ let rotChartsBuilt=false;
+ function buildRotationCharts(){
++  if(!window.Chart){need('chart').then(buildRotationCharts,()=>{});return}
+   if(rotChartsBuilt)return;rotChartsBuilt=true;
+   const isDark=!document.body.classList.contains('light');
+   const gridColor=isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.08)';
+@@ -1932,7 +1933,8 @@
+ const diff=d.logged-bench;const deltaClass=diff>=0?'ahead':'behind';const deltaText=diff>=0?'+'+diff+' ahead':Math.abs(diff)+' behind';
+ c.innerHTML+=`<div class="cl-acgme-row"><span class="cl-acgme-name">${d.name}</span><div class="cl-acgme-bar-wrap"><div class="cl-acgme-bar-fill ${cls}" style="width:${pct}%"></div></div><span class="cl-acgme-count${met?' met':''}">${d.logged} / ${d.min}</span><span class="cl-acgme-pct">${Math.round(pct)}%</span><span class="cl-acgme-delta ${deltaClass}">${deltaText}</span></div>`})}
+ function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+-function initCharts(){
++function initCharts(){need("chart").then(drawCharts,()=>showToast("Charts unavailable"))}
++function drawCharts(){
+ if(chartDonut)chartDonut.destroy();if(chartTrend)chartTrend.destroy();if(chartRoles)chartRoles.destroy();
+ const fill=getCSS('--chart-donut-fill'),bg=getCSS('--chart-donut-bg'),barC=getCSS('--chart-bar'),barH=getCSS('--chart-bar-hi'),txt3=getCSS('--text-3'),border=getCSS('--border');
+ const rSC=getCSS('--chart-role-sc'),rSJ=getCSS('--chart-role-sj'),rTA=getCSS('--chart-role-ta'),rFA=getCSS('--chart-role-fa');
+@@ -2320,6 +2322,7 @@
+   try {
+     const res = await fetch(BTK_PROXY);
+     const data = await res.json();
++    await need('rss');
+     const parser = new RSSParser({
+       customFields: { item: [['itunes:duration','duration'],['itunes:summary','summary'],['itunes:image','image']] }
+     });
+@@ -2380,7 +2383,8 @@
+ }
+ 
+ // ── PAPAPARSE — ACGME CSV Export ───────────────────────────────────────────
+-function exportCasesCSV() {
++async function exportCasesCSV() {
++  try{await need('papa')}catch(e){return showToast('Export unavailable, try again')}
+   const rows = [];
+   const tableRows = document.querySelectorAll('#cases-tbody tr');
+ 
+@@ -2457,6 +2461,7 @@
+ ];
+ 
+ function buildDeadlineSection() {
++  if(!window.dateFns){need('df').then(buildDeadlineSection,()=>{});return}
+   let container = document.getElementById('deadline-section');
+   if (!container) return;
+ 
+@@ -2644,7 +2649,7 @@
+ </div></div>`;
+ }
+ 
+-document.addEventListener('DOMContentLoaded',function(){buildACGMEBars();buildDeadlines();buildOnboardingPage();navigate(isLoggedIn?'rotation':'login');const lb=document.getElementById('nav-login-btn');lb.textContent=isLoggedIn?'Logout':'Login';document.getElementById('nav-avatar').style.display=isLoggedIn?'':'none';setTimeout(function(){loadBTKFeed();buildDeadlineSection();},200);});
++document.addEventListener('DOMContentLoaded',function(){buildACGMEBars();buildDeadlines();buildOnboardingPage();navigate(isLoggedIn?'rotation':'login');const lb=document.getElementById('nav-login-btn');lb.textContent=isLoggedIn?'Logout':'Login';document.getElementById('nav-avatar').style.display=isLoggedIn?'':'none';});
+ function handleAddContact(btn){btn.disabled=true;btn.textContent='Adding...';setTimeout(function(){btn.disabled=false;btn.textContent='Add Contact';showToast('Contact added')},800)}
+ (function(){var si=document.querySelector('.search-input');if(!si)return;si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();var listRows=document.querySelectorAll('#list-view .list-row');var gridCards=document.querySelectorAll('#grid-view .guide-card');var matchCount=0;listRows.forEach(function(r){var name=r.querySelector('.list-name');var show=!q||name.textContent.toLowerCase().includes(q);r.style.display=show?'':'none';if(show)matchCount++});gridCards.forEach(function(c){var title=c.querySelector('.guide-title');var show=!q||title.textContent.toLowerCase().includes(q);c.style.display=show?'':'none'});var lv=document.getElementById('list-view');var gv=document.getElementById('grid-view');var existingEmpty=document.querySelectorAll('.empty-search');existingEmpty.forEach(function(e){e.remove()});if(q&&matchCount===0){var msg=document.createElement('div');msg.className='empty-search';msg.textContent='No guidelines found for "'+si.value.trim()+'"';lv.appendChild(msg.cloneNode(true));gv.appendChild(msg)}})})();
+ // Keyboard support for role="button" elements and sidebar toggles

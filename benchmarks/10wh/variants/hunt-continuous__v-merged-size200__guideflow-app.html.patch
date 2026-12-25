@@ -1,0 +1,11 @@
+--- a
++++ b
+@@ -690,7 +690,7 @@
+ 
+ </style>
+ <!-- SECTION:styles END -->
+-</head>
++<style>body::before{background-size:200px 200px!important}</style></head>
+ <body class="on-login">
+ <div class="toast" id="toast"></div>
+ <!-- SECTION:nav START -->

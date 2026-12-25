@@ -1,0 +1,83 @@
+--- a
++++ b
+@@ -2123,7 +2123,8 @@
+   document.getElementById('page-home').classList.add('active');
+   document.getElementById('sb-home').style.display='';
+   document.getElementById('nav-guidelines').classList.add('active');
+-  setTimeout(()=>{ loadBTKFeed(); buildDeadlineSection(); }, 100);
++  loadBTKFeed();
++  setTimeout(buildDeadlineSection, 100);
+ }
+ else if(page==='caselogs'){document.getElementById('page-caselogs').classList.add('active');document.getElementById('sb-caselogs').style.display='';document.getElementById('nav-analytics').classList.add('active');document.getElementById('dd-caselogs').classList.add('dd-active');setTimeout(initCharts,80);setTimeout(animateBars,200);chartsNeedRefresh=false}
+ else if(page==='admin'){document.getElementById('page-admin').classList.add('active');document.getElementById('sb-admin').style.display='';document.getElementById('nav-admin').classList.add('active')}
+@@ -2310,24 +2311,52 @@
+   } catch(e) { return ''; }
+ }
+ 
++const BTK_REFRESH_MS = 60 * 60 * 1000; // reuse a loaded feed for this long
++const BTK_PATIENCE_MS = 8000;          // show the fallback list if nothing has arrived by then
++const BTK_GIVE_UP_MS = 45000;          // abort; leaves room for a large feed on slow 3G
++let btkEpisodes = null, btkLoadedAt = 0, btkLoad = null;
++
++// Downloads and parses the feed into btkEpisodes. Calls made while it runs share the same load.
++function refreshBTKFeed() {
++  if (!btkLoad) btkLoad = (async () => {
++    const res = await fetch(BTK_PROXY, { signal: AbortSignal.timeout?.(BTK_GIVE_UP_MS) });
++    if (!res.ok) throw new Error('HTTP ' + res.status);
++    const { contents } = await res.json();
++    const parserOptions = { customFields: { item: [['itunes:duration','duration'],['itunes:summary','summary'],['itunes:image','image']] } };
++    const feed = await new RSSParser(parserOptions).parseString(contents);
++    if (!feed.items.length) throw new Error('feed has no episodes');
++    // The JSON round trip copies the strings; the parser's own ones can keep the whole download in memory.
++    btkEpisodes = JSON.parse(JSON.stringify(feed.items.map(item => ({
++      title: item.title, link: item.link, pubDate: item.pubDate,
++      duration: item.duration || item.itunes?.duration, desc: item.contentSnippet || item.summary
++    }))));
++    btkLoadedAt = Date.now();
++  })().finally(() => { btkLoad = null; });
++  return btkLoad;
++}
++
++// Draws the feed on the home page; anywhere else it only makes sure the feed is loaded, when the browser is idle.
+ async function loadBTKFeed() {
+   const container = document.getElementById('podcast-feed-content');
+   const status = document.getElementById('btk-status');
+   if (!container) return;
+-
+-  const currentService = document.getElementById('service-label')?.textContent || 'General Surgery';
++  if (!document.getElementById('page-home').classList.contains('active')) {
++    const prefetch = () => { if (!btkEpisodes) refreshBTKFeed().catch(() => {}); }; // a home visit retries and reports
++    if (window.requestIdleCallback) requestIdleCallback(prefetch, { timeout: 2000 }); else setTimeout(prefetch, 200);
++    return;
++  }
+ 
+   try {
+-    const res = await fetch(BTK_PROXY);
+-    const data = await res.json();
+-    const parser = new RSSParser({
+-      customFields: { item: [['itunes:duration','duration'],['itunes:summary','summary'],['itunes:image','image']] }
+-    });
+-    const feed = await parser.parseString(data.contents);
++    if (!btkEpisodes) {
++      await Promise.race([refreshBTKFeed(), new Promise((_, fail) => setTimeout(() => fail(new Error('feed is slow')), BTK_PATIENCE_MS))]);
++      return loadBTKFeed();
++    }
++    if (Date.now() - btkLoadedAt > BTK_REFRESH_MS) refreshBTKFeed().then(loadBTKFeed, err => console.warn('BTK RSS refresh failed, keeping episodes:', err));
+ 
+-    const scored = feed.items.map(item => ({
++    const currentService = document.getElementById('service-label')?.textContent || 'General Surgery';
++    const scored = btkEpisodes.map(item => ({
+       ...item,
+-      score: scoreEpisode(item.title, item.contentSnippet || item.summary, currentService)
++      score: scoreEpisode(item.title, item.desc, currentService)
+     })).sort((a,b) => b.score - a.score || new Date(b.pubDate) - new Date(a.pubDate));
+ 
+     const top = scored.slice(0, 5);
+@@ -2376,6 +2405,7 @@
+       </div>
+     `;
+     if (status) status.textContent = 'Showing recent episodes';
++    if (btkLoad) btkLoad.then(loadBTKFeed, () => {}); // slow, not failed: swap in the real episodes when they land
+   }
+ }
+ 

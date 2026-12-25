@@ -1,0 +1,3 @@
+const fs=require('fs');const G={};for(const f of ['session','first'])for(const l of fs.readFileSync(__dirname+'/'+f+'.out','utf8').split('\n')){if(l[0]!=='{'){if(l)console.log(l);continue}const o=JSON.parse(l);const k=[f,o.net,'cpu'+o.cpu,o.items,o.mode||'',o.v].join(' ');(G[k]??=[]).push(o)}
+const m=a=>{a=[...a].sort((x,y)=>x-y);return `${a[a.length>>1]} [${a[0]}-${a.at(-1)}]`};
+for(const k of Object.keys(G).sort()){const a=G[k];console.log(k,'n='+a.length,(k[0]==='s'?['hits','kb','tbt','max','errs']:['any','final','sync']).map(f=>f+' '+m(a.map(o=>o[f]))).join(' | '),a[0].seen?JSON.stringify(a[0].seen):'')}

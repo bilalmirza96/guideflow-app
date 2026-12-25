@@ -1,0 +1,11 @@
+--- a
++++ b
+@@ -2164,7 +2164,7 @@
+   loadBTKFeed();
+   setTimeout(buildDeadlineSection, 100);
+ }
+-else if(page==='caselogs'){document.getElementById('page-caselogs').classList.add('active');document.getElementById('sb-caselogs').style.display='';document.getElementById('nav-analytics').classList.add('active');document.getElementById('dd-caselogs').classList.add('dd-active');setTimeout(initCharts,80);setTimeout(animateBars,200);chartsNeedRefresh=false}
++else if(page==='caselogs'){document.getElementById('page-caselogs').classList.add('active');document.getElementById('sb-caselogs').style.display='';document.getElementById('nav-analytics').classList.add('active');document.getElementById('dd-caselogs').classList.add('dd-active');setTimeout(initCharts,80);chartsNeedRefresh=false}
+ else if(page==='admin'){document.getElementById('page-admin').classList.add('active');document.getElementById('sb-admin').style.display='';document.getElementById('nav-admin').classList.add('active')}
+ 
+ else if(page==='rotation'){

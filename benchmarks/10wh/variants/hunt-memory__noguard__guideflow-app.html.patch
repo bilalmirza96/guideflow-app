@@ -1,0 +1,11 @@
+--- a
++++ b
+@@ -1903,7 +1903,7 @@
+ const acgmeData=[{name:'Abdominal',min:250,logged:34},{name:'Alimentary Tract',min:180,logged:28},{name:'Laparoscopic',min:175,logged:30},{name:'Endoscopy',min:85,logged:22},{name:'Vascular',min:50,logged:8},{name:'Trauma',min:50,logged:9},{name:'Surgical Crit Care',min:40,logged:12},{name:'Breast',min:40,logged:6},{name:'Skin / Soft Tissue',min:25,logged:11},{name:'Head & Neck',min:25,logged:5},{name:'Thoracic',min:20,logged:2},{name:'Pediatric',min:20,logged:4},{name:'Endocrine',min:15,logged:4},{name:'Plastic',min:10,logged:2}];
+ let rotChartsBuilt=false;
+ function buildRotationCharts(){
+-  if(rotChartsBuilt)return;rotChartsBuilt=true;
++  
+   const isDark=!document.body.classList.contains('light');
+   const gridColor=isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.08)';
+   const textColor=isDark?'#9A9589':'#6B6560';

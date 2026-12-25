@@ -1,0 +1,2 @@
+dsf1 base {"cpu":4} total ms/s med 990 [980-1000] gpu-proc 150 renderer 845
+dsf1 finite {"cpu":4} total ms/s med 805 [805-815] gpu-proc 0 renderer 805

@@ -1,0 +1,27 @@
+@WORK@/hunt-background/session.js:9
+ {const n=await p.evaluate(()=>__c);while(fin<n)await p.waitForTimeout(100)}await p.waitForTimeout(1500);
+                                             ^
+
+ReferenceError: fin is not defined
+    at @WORK@/hunt-background/session.js:9:46
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js base 4g 4 700 none 1 1500
+@WORK@/hunt-background/session.js:9
+ {const n=await p.evaluate(()=>__c);while(fin<n)await p.waitForTimeout(100)}await p.waitForTimeout(1500);
+                                             ^
+
+ReferenceError: fin is not defined
+    at @WORK@/hunt-background/session.js:9:46
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js base 4g 4 700 none 1 1500
+@WORK@/hunt-background/session.js:9
+ {const n=await p.evaluate(()=>__c);while(fin<n)await p.waitForTimeout(100)}await p.waitForTimeout(1500);
+                                             ^
+
+ReferenceError: fin is not defined
+    at @WORK@/hunt-background/session.js:9:46
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js base 4g 4 700 none 1 1500

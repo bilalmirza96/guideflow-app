@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:800}});await p.goto('http://127.0.0.1:34567/case-logs');await p.waitForTimeout(2500);await p.screenshot({path:__dirname+'/../next-caselogs.png'});await b.close()})()

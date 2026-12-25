@@ -1,0 +1,37 @@
+--- a
++++ b
+@@ -2114,7 +2114,7 @@
+     month: 'short', day: 'numeric', year: 'numeric'
+   });
+   row.innerHTML = `<td data-procedure-name>${procName}</td><td>${caseData.site}</td><td>${caseData.ultrasoundGuided ? 'Yes' : 'No'}</td><td>${caseData.supervised}</td><td>${caseData.complications}</td><td>${caseData.attending}</td><td>${formattedDate}</td>`;
+-  tbody.appendChild(row);
++  addCaseRow(row,false);
+ }
+ // SECTION:scripts:caselogs END
+ 
+@@ -2148,12 +2148,15 @@
+ document.getElementById('login-email').addEventListener('input',()=>{document.getElementById('login-email').classList.remove('has-error');document.getElementById('login-email-error').classList.remove('visible')});
+ document.getElementById('nav-login-btn').addEventListener('click',()=>{if(isLoggedIn){isLoggedIn=false;navigate('login');showToast('Logged out')}else{navigate('login')}});
+ document.getElementById('confirm-view').addEventListener('dblclick',()=>{isLoggedIn=true;navigate('onboarding');showToast('Email verified — let\'s set up your profile');});
++const CASE_CAP=50;let caseStore=[...document.querySelectorAll('#cases-tbody tr')];
++function renderCases(){document.getElementById('cases-tbody').replaceChildren(...caseStore.slice(0,CASE_CAP))}
++function addCaseRow(tr,top){const tb=document.getElementById('cases-tbody');if(top)caseStore.unshift(tr);else caseStore.push(tr);if(top){tb.insertBefore(tr,tb.firstChild);if(tb.children.length>CASE_CAP)tb.lastChild.remove()}else tb.appendChild(tr)}
+ function submitCase(){const p=document.getElementById('f-proc').value.trim(),r=document.getElementById('f-role').value,c=document.getElementById('f-cat').value,d=document.getElementById('f-date').value;if(!p||!r){showToast('Please fill in required fields');return}totalCases++;if(roleCounts[r]!==undefined)roleCounts[r]++;
+ document.getElementById('donut-num').textContent=totalCases;document.getElementById('case-count-label').textContent=totalCases+' logged';document.getElementById('m-pgy3').textContent=Math.min(totalCases,250);document.getElementById('m-pgy3-bar').style.width=Math.min(totalCases/250*100,100).toFixed(1)+'%';document.getElementById('m-month').textContent=parseInt(document.getElementById('m-month').textContent)+1;
+ document.getElementById('rl-sc').textContent=roleCounts.SC;document.getElementById('rl-sj').textContent=roleCounts.SJ;document.getElementById('rl-ta').textContent=roleCounts.TA;document.getElementById('rl-fa').textContent=roleCounts.FA;
+ if(chartDonut){chartDonut.data.datasets[0].data=[totalCases,850-totalCases];chartDonut.update()}
+ if(chartRoles){chartRoles.data.datasets[0].data=[roleCounts.SJ,roleCounts.FA,roleCounts.TA,roleCounts.SC];chartRoles.update()}
+-const rc=r.toLowerCase(),dt=new Date(d+'T12:00:00'),ds=dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}),tb=document.getElementById('cases-tbody'),tr=document.createElement('tr');tr.innerHTML=`<td class="case-name">${p||'Untitled'}</td><td>${ds}</td><td><span class="role-badge ${rc}">${r}</span></td><td>${c||'—'}</td>`;tb.insertBefore(tr,tb.firstChild);
++const rc=r.toLowerCase(),dt=new Date(d+'T12:00:00'),ds=dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}),tb=document.getElementById('cases-tbody'),tr=document.createElement('tr');tr.innerHTML=`<td class="case-name">${p||'Untitled'}</td><td>${ds}</td><td><span class="role-badge ${rc}">${r}</span></td><td>${c||'—'}</td>`;addCaseRow(tr,true);
+ document.getElementById('f-id').value='';document.getElementById('f-proc').value='';document.getElementById('f-role').value='';document.getElementById('f-cat').value='';document.getElementById('f-notes').value='';document.getElementById('f-trauma').checked=false;showToast('Case logged successfully')}
+ function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+ document.querySelectorAll('.service-item').forEach(i=>{i.addEventListener('click',e=>{e.preventDefault();const n=i.dataset.service;document.getElementById('service-label').textContent=n;document.getElementById('home-title').textContent=n+' Dashboard';document.querySelectorAll('.service-item').forEach(x=>x.classList.remove('dd-active'));i.classList.add('dd-active');const dd=i.closest('.service-switcher').querySelector('.service-dropdown');dd.classList.add('closing');setTimeout(()=>dd.classList.remove('closing'),300)})});
+@@ -2382,7 +2385,7 @@
+ // ── PAPAPARSE — ACGME CSV Export ───────────────────────────────────────────
+ function exportCasesCSV() {
+   const rows = [];
+-  const tableRows = document.querySelectorAll('#cases-tbody tr');
++  const tableRows = caseStore;
+ 
+   tableRows.forEach((tr, i) => {
+     const cells = tr.querySelectorAll('td');

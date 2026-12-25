@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),S=require('../harness/server');(async()=>{for(const root of ['../verify/merged/prototype','v-both','v-nodelay']){const s=await S.start(require('path').resolve(root));const b=await chromium.launch({args:s.args});
+const r={};for(const gap of [0,60,90,110,130,200]){const p=await b.newPage({viewport:{width:1280,height:800}});await p.goto(s.url);await p.waitForTimeout(700);await p.evaluate("isLoggedIn=true;navigate('admin')");await p.waitForTimeout(200);
+const z=()=>p.evaluate(()=>[...document.querySelectorAll('.cl-acgme-bar-fill,.cl-metric-fill,.metric-fill')].filter(e=>e.style.width==='0%').length);const pre=await z();
+await p.evaluate(g=>{const a=document.querySelector('nav .dropdown [onclick*="caselogs"]');a.click();return g&&new Promise(r=>setTimeout(()=>{a.click();r()},g))},gap);await p.waitForTimeout(1300);r[gap]=pre+'->'+await z();if(gap===90&&/merged/.test(root))await p.screenshot({path:'stuck.png'});await p.close()}
+console.log(root,JSON.stringify(r));await b.close();s.stop()}process.exit()})()

@@ -1,0 +1,81 @@
+cpu4 100 items raw 0.76MB gz 0.12MB | json 4 [3-5] RSSParser 105 [88-126] DOMParser 40 [32-45] score+sort 5 [5-9] top5 same: true
+cpu4 300 items raw 2.22MB gz 0.34MB | json 11 [11-14] RSSParser 271 [237-384] DOMParser 108 [101-133] score+sort 15 [13-21] top5 same: true
+cpu4 700 items raw 5.11MB gz 0.78MB | json 30 [26-38] RSSParser 796 [602-1059] DOMParser 298 [230-454] score+sort 45 [36-54] top5 same: true
+cpu4 1000 items raw 7.23MB gz 1.11MB | json 35 [34-39] RSSParser 912 [798-955] DOMParser 326 [315-366] score+sort 52 [49-55] top5 same: true
+cpu6 100 items raw 0.76MB gz 0.12MB | json 5 [4-6] RSSParser 149 [127-188] DOMParser 53 [50-62] score+sort 8 [7-14] top5 same: true
+cpu6 300 items raw 2.22MB gz 0.34MB | json 17 [16-24] RSSParser 384 [350-438] DOMParser 168 [135-195] score+sort 24 [22-28] top5 same: true
+cpu6 700 items raw 5.11MB gz 0.78MB | json 39 [37-44] RSSParser 1046 [799-1326] DOMParser 355 [332-509] score+sort 48 [45-69] top5 same: true
+cpu6 1000 items raw 7.23MB gz 1.11MB | json 52 [50-74] RSSParser 1335 [1195-1434] DOMParser 516 [500-656] score+sort 83 [68-85] top5 same: true
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'classList')
+    at switchAdminTab (http://127.0.0.1:46133/:2164:233)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:40)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at @WORK@/hunt-background/decode.js:2:525 {
+  log: []
+}
+
+Node.js v22.24.0
+ERR/TIMEOUT decode.js fast 1
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'classList')
+    at switchAdminTab (http://127.0.0.1:34881/:2164:233)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:40)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at @WORK@/hunt-background/decode.js:2:525 {
+  log: []
+}
+
+Node.js v22.24.0
+ERR/TIMEOUT decode.js 4g 4
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.selectOption: Target page, context or browser has been closed
+Call log:
+[2m  - waiting for locator('#onb-service')[22m
+[2m    - locator resolved to <select id="onb-service">…</select>[22m
+[2m  - attempting select option action[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m      - waiting 100ms[22m
+[2m    9 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m      - waiting 500ms[22m
+
+    at @WORK@/hunt-background/session.js:7:62 {
+  log: [
+    "  - waiting for locator('#onb-service')",
+    '    - locator resolved to <select id="onb-service">…</select>',
+    '  - attempting select option action',
+    '    2 × waiting for element to be visible and enabled',
+    '      - element is not visible',
+    '    - retrying select option action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible and enabled',
+    '      - element is not visible',
+    '    - retrying select option action',
+    '      - waiting 100ms',
+    '    9 × waiting for element to be visible and enabled',
+    '      - element is not visible',
+    '    - retrying select option action',
+    '      - waiting 500ms'
+  ]
+}
+
+Node.js v22.24.0

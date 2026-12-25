@@ -1,0 +1,8 @@
+base            4g/cpu4 hang=- setup=0 FCP 1368 [1364-1384] | loginSeen 1585 [1555-1601] | usable 1585 [1556-1601] | painted-first:page-home,login
+noscripts       4g/cpu4 hang=- setup=0 FCP 576 [556-600] | loginSeen 652 [616-670] | usable 652 [616-670] | painted-first:login
+nofonts         4g/cpu4 hang=- setup=0 FCP 1356 [1340-1408] | loginSeen 1515 [1483-1695] | usable 1515 [1483-1695] | painted-first:page-home
+noemail         4g/cpu4 hang=- setup=0 FCP 1356 [1344-1408] | loginSeen 1591 [1493-1622] | usable 1591 [1493-1622] | painted-first:page-home,login
+no3p            4g/cpu4 hang=- setup=0 FCP 368 [324-408] | loginSeen 662 [578-713] | usable 662 [578-713] | painted-first:page-home
+none            4g/cpu4 hang=- setup=0 FCP 344 [300-400] | loginSeen 499 [483-521] | usable 499 [483-521] | painted-first:page-home,login
+lazy            4g/cpu4 hang=- setup=0 FCP 324 [288-344] | loginSeen 456 [393-498] | usable 498 [474-539] | painted-first:login
+lazy-homeflash  4g/cpu4 hang=- setup=0 FCP 352 [320-408] | loginSeen 561 [557-640] | usable 562 [557-640] | painted-first:page-home

@@ -1,0 +1,6 @@
+dsf1 base load raster ms 314 [241-363] maxTask 22 [21-30]
+dsf1 nograin load raster ms 132 [104-214] maxTask 3 [2-3]
+dsf1 pnggrain load raster ms 211 [185-246] maxTask 4 [3-4]
+dsf3 base load raster ms 1665 [1428-1728] maxTask 122 [116-153]
+dsf3 nograin load raster ms 926 [820-1230] maxTask 11 [7-12]
+dsf3 pnggrain load raster ms 930 [782-1187] maxTask 11 [3-16]

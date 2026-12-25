@@ -1,0 +1,155 @@
+--- a
++++ b
+@@ -652,10 +652,6 @@
+ .podcast-ep-meta{font-size:12px;color:var(--text-3);}
+ .podcast-ep-duration{font-size:12px;color:var(--text-3);flex-shrink:0;font-variant-numeric:tabular-nums;}
+ 
+-/* ON-CALL DOT: finite, so the page stops producing frames; 4s stays under the WCAG 2.2.2 5s limit */
+-.oncall-dot{animation:pulse 2s 2;}
+-@media (prefers-reduced-motion:reduce){.oncall-dot{animation:none;}}
+-
+ /* CSV EXPORT BUTTON */
+ .export-btn{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);background:none;border:1px solid var(--border-hi);border-radius:7px;padding:6px 12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .14s,border-color .14s,background .14s;}
+ .export-btn:hover{color:var(--text-1);border-color:var(--text-3);background:var(--accent-dim);}
+@@ -1253,7 +1249,7 @@
+     <div class="panel-header">
+       <div class="panel-title" style="display: flex; align-items: center; gap: 8px;">
+         On-Call Today
+-        <div class="oncall-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--ac-green);"></div>
++        <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--ac-green); animation: pulse 2s infinite;"></div>
+       </div>
+     </div>
+     <div class="panel-body" style="padding: 0;">
+@@ -1916,14 +1912,23 @@
+   if(window[name])return Promise.resolve();
+   return libLoads[name]||(libLoads[name]=fetchLib(name).catch(e=>{delete libLoads[name];throw e}));
+ }
++function runScript(src){return new Promise(done=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=done;document.head.appendChild(s)})}
+ // Fetched rather than linked: a hung <script src> can't be cancelled, and it holds up any retry of the same URL.
++// If the fetch is refused (no CORS header, say) a plain <script src> gets what is left of the same 15s.
+ async function fetchLib(name){
+-  const res=await fetch(LIBS[name],{signal:AbortSignal.timeout(15000)});
+-  if(!res.ok)throw new Error(name+': HTTP '+res.status);
+-  const src=URL.createObjectURL(await res.blob());
+-  await new Promise(done=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=done;document.head.appendChild(s)});
+-  URL.revokeObjectURL(src);
+-  if(!window[name])throw new Error(name+' failed to load');
++  const abort=new AbortController();let timer;
++  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{reject(new Error(name+' timed out'));abort.abort()},15000)});
++  const load=async()=>{
++    try{
++      const res=await fetch(LIBS[name],{signal:abort.signal});
++      if(!res.ok)throw new Error(name+': HTTP '+res.status);
++      const src=URL.createObjectURL(await res.blob());
++      await runScript(src);
++      URL.revokeObjectURL(src);
++    }catch(e){if(!abort.signal.aborted)await runScript(LIBS[name])}
++    if(!window[name])throw new Error(name+' failed to load');
++  };
++  try{await Promise.race([load(),timeout])}finally{clearTimeout(timer)}
+ }
+ // Chart.js goes first, on its own: the landing page needs it, and sharing a slow link would hold it up.
+ async function warmLibs(){
+@@ -2161,8 +2166,7 @@
+   document.getElementById('page-home').classList.add('active');
+   document.getElementById('sb-home').style.display='';
+   document.getElementById('nav-guidelines').classList.add('active');
+-  loadBTKFeed();
+-  setTimeout(buildDeadlineSection, 100);
++  setTimeout(()=>{ loadBTKFeed(); buildDeadlineSection(); }, 100);
+ }
+ else if(page==='caselogs'){document.getElementById('page-caselogs').classList.add('active');document.getElementById('sb-caselogs').style.display='';document.getElementById('nav-analytics').classList.add('active');document.getElementById('dd-caselogs').classList.add('dd-active');setTimeout(initCharts,80);setTimeout(animateBars,200);chartsNeedRefresh=false}
+ else if(page==='admin'){document.getElementById('page-admin').classList.add('active');document.getElementById('sb-admin').style.display='';document.getElementById('nav-admin').classList.add('active')}
+@@ -2349,53 +2353,25 @@
+   } catch(e) { return ''; }
+ }
+ 
+-const BTK_REFRESH_MS = 60 * 60 * 1000; // reuse a loaded feed for this long
+-const BTK_PATIENCE_MS = 8000;          // show the fallback list if nothing has arrived by then
+-const BTK_GIVE_UP_MS = 45000;          // abort; leaves room for a large feed on slow 3G
+-let btkEpisodes = null, btkLoadedAt = 0, btkLoad = null;
+-
+-// Downloads and parses the feed into btkEpisodes. Calls made while it runs share the same load.
+-function refreshBTKFeed() {
+-  if (!btkLoad) btkLoad = (async () => {
+-    const res = await fetch(BTK_PROXY, { signal: AbortSignal.timeout?.(BTK_GIVE_UP_MS) });
+-    if (!res.ok) throw new Error('HTTP ' + res.status);
+-    const { contents } = await res.json();
+-    const parserOptions = { customFields: { item: [['itunes:duration','duration'],['itunes:summary','summary'],['itunes:image','image']] } };
+-    await loadLib('RSSParser');
+-    const feed = await new RSSParser(parserOptions).parseString(contents);
+-    if (!feed.items.length) throw new Error('feed has no episodes');
+-    // The JSON round trip copies the strings; the parser's own ones can keep the whole download in memory.
+-    btkEpisodes = JSON.parse(JSON.stringify(feed.items.map(item => ({
+-      title: item.title, link: item.link, pubDate: item.pubDate,
+-      duration: item.duration || item.itunes?.duration, desc: item.contentSnippet || item.summary
+-    }))));
+-    btkLoadedAt = Date.now();
+-  })().finally(() => { btkLoad = null; });
+-  return btkLoad;
+-}
+-
+-// Draws the feed on the home page; anywhere else it only makes sure the feed is loaded, when the browser is idle.
+ async function loadBTKFeed() {
+   const container = document.getElementById('podcast-feed-content');
+   const status = document.getElementById('btk-status');
+   if (!container) return;
+-  if (!document.getElementById('page-home').classList.contains('active')) {
+-    const prefetch = () => { if (!btkEpisodes) refreshBTKFeed().catch(() => {}); }; // a home visit retries and reports
+-    if (window.requestIdleCallback) requestIdleCallback(prefetch, { timeout: 2000 }); else setTimeout(prefetch, 200);
+-    return;
+-  }
++
++  const currentService = document.getElementById('service-label')?.textContent || 'General Surgery';
+ 
+   try {
+-    if (!btkEpisodes) {
+-      await Promise.race([refreshBTKFeed(), new Promise((_, fail) => setTimeout(() => fail(new Error('feed is slow')), BTK_PATIENCE_MS))]);
+-      return loadBTKFeed();
+-    }
+-    if (Date.now() - btkLoadedAt > BTK_REFRESH_MS) refreshBTKFeed().then(loadBTKFeed, err => console.warn('BTK RSS refresh failed, keeping episodes:', err));
++    const res = await fetch(BTK_PROXY);
++    const data = await res.json();
++    await loadLib('RSSParser');
++    const parser = new RSSParser({
++      customFields: { item: [['itunes:duration','duration'],['itunes:summary','summary'],['itunes:image','image']] }
++    });
++    const feed = await parser.parseString(data.contents);
+ 
+-    const currentService = document.getElementById('service-label')?.textContent || 'General Surgery';
+-    const scored = btkEpisodes.map(item => ({
++    const scored = feed.items.map(item => ({
+       ...item,
+-      score: scoreEpisode(item.title, item.desc, currentService)
++      score: scoreEpisode(item.title, item.contentSnippet || item.summary, currentService)
+     })).sort((a,b) => b.score - a.score || new Date(b.pubDate) - new Date(a.pubDate));
+ 
+     const top = scored.slice(0, 5);
+@@ -2444,7 +2420,6 @@
+       </div>
+     `;
+     if (status) status.textContent = 'Showing recent episodes';
+-    if (btkLoad) btkLoad.then(loadBTKFeed, () => {}); // slow, not failed: swap in the real episodes when they land
+   }
+ }
+ 
+@@ -2483,8 +2458,10 @@
+   }
+ 
+   if (!window.Papa) showToast('Preparing export…');
++  const slow = setTimeout(showToast, 4000, 'Still preparing export — slow connection');
+   try { await loadLib('Papa'); }
+   catch(e) { showToast('Export unavailable — please try again'); return; }
++  finally { clearTimeout(slow); }
+ 
+   const csv = Papa.unparse(rows, { quotes: true });
+   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+@@ -2718,7 +2695,7 @@
+ </div></div>`;
+ }
+ 
+-document.addEventListener('DOMContentLoaded',function(){buildACGMEBars();buildDeadlines();buildOnboardingPage();navigate(isLoggedIn?'rotation':'login');const lb=document.getElementById('nav-login-btn');lb.textContent=isLoggedIn?'Logout':'Login';document.getElementById('nav-avatar').style.display=isLoggedIn?'':'none';setTimeout(function(){loadBTKFeed();buildDeadlineSection();},200);(window.requestIdleCallback||setTimeout)(warmLibs);});
++document.addEventListener('DOMContentLoaded',function(){buildACGMEBars();buildDeadlines();buildOnboardingPage();navigate(isLoggedIn?'rotation':'login');const lb=document.getElementById('nav-login-btn');lb.textContent=isLoggedIn?'Logout':'Login';document.getElementById('nav-avatar').style.display=isLoggedIn?'':'none';warmLibs().then(function(){loadBTKFeed();buildDeadlineSection()});});
+ function handleAddContact(btn){btn.disabled=true;btn.textContent='Adding...';setTimeout(function(){btn.disabled=false;btn.textContent='Add Contact';showToast('Contact added')},800)}
+ (function(){var si=document.querySelector('.search-input');if(!si)return;si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();var listRows=document.querySelectorAll('#list-view .list-row');var gridCards=document.querySelectorAll('#grid-view .guide-card');var matchCount=0;listRows.forEach(function(r){var name=r.querySelector('.list-name');var show=!q||name.textContent.toLowerCase().includes(q);r.style.display=show?'':'none';if(show)matchCount++});gridCards.forEach(function(c){var title=c.querySelector('.guide-title');var show=!q||title.textContent.toLowerCase().includes(q);c.style.display=show?'':'none'});var lv=document.getElementById('list-view');var gv=document.getElementById('grid-view');var existingEmpty=document.querySelectorAll('.empty-search');existingEmpty.forEach(function(e){e.remove()});if(q&&matchCount===0){var msg=document.createElement('div');msg.className='empty-search';msg.textContent='No guidelines found for "'+si.value.trim()+'"';lv.appendChild(msg.cloneNode(true));gv.appendChild(msg)}})})();
+ // Keyboard support for role="button" elements and sidebar toggles

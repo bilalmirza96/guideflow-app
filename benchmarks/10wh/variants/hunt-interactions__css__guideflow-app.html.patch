@@ -1,0 +1,11 @@
+--- a
++++ b
+@@ -687,6 +687,8 @@
+ .onb-pd-fields{display:none;margin-top:12px;}
+ .onb-pd-fields.open{display:block;}
+ 
++
++.list-row,.gl-row{content-visibility:auto;contain-intrinsic-size:auto 60px}.guide-card{content-visibility:auto;contain-intrinsic-size:auto 370px}
+ </style>
+ <!-- SECTION:styles END -->
+ </head>

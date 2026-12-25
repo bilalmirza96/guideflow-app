@@ -1,0 +1,15 @@
+ParseHTML                                                    0.1 [0.1-0.4] n5
+UpdateLayoutTree                                             58.1 [49.9-68.0] n5
+Layout                                                       95.8 [91.1-108.4] n5
+ParseHTML page                                               132.7 [115.3-236.0] n5
+ParseAuthorStyleSheet page                                   0.6 [0.1-1.4] n5
+EvaluateScript Chart.js/4.4.1/chart.umd.min.js               17.8 [16.4-30.6] n5
+v8.compile Chart.js/4.4.1/chart.umd.min.js                   0.6 [0.1-1.0] n5
+EvaluateScript rss-parser/3.13.0/rss-parser.min.js           41.9 [38.3-87.0] n5
+v8.compile rss-parser/3.13.0/rss-parser.min.js               0.0 [0.0-0.5] n5
+EvaluateScript PapaParse/5.4.1/papaparse.min.js              1.4 [0.9-4.3] n5
+v8.compile PapaParse/5.4.1/papaparse.min.js                  0.0 [0.0-0.6] n5
+EvaluateScript date-fns/3.6.0/cdn.min.js                     23.3 [22.5-58.3] n5
+v8.compile date-fns/3.6.0/cdn.min.js                         0.1 [0.0-1.0] n5
+EvaluateScript page                                          10.5 [5.4-20.6] n5
+v8.compile page                                              5.3 [4.0-13.3] n5

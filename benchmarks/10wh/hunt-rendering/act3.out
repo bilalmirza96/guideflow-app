@@ -1,0 +1,8 @@
+== base dsf3 cpu1
+theme: cpu 1910.0[1720-1930]  longTask 80.3[67-99]  script 105.0[102-124]  style 39.4[35-44]  layout 3.1[2-5]  raster 354.0[310-373]  rasterTasks 916.0[888-916]  frames 46.0[46-47]  drawMs 0.3[0-0]  maxGap 50.4[49-53]
+nav:caselogs: cpu 1320.0[1230-1390]  longTask 15.9[15-20]  script 43.0[34-46]  style 10.2[10-11]  layout 19.4[16-20]  raster 39.3[32-53]  rasterTasks 357.0[319-357]  frames 43.0[43-47]  drawMs 0.3[0-0]  maxGap 88.8[84-92]
+scroll: cpu 1660.0[1640-1710]  longTask 2.3[2-4]  script 0.0[0-0]  style 0.0[0-0]  layout 0.0[0-0]  raster 33.3[33-35]  rasterTasks 232.0[232-232]  frames 19.0[18-20]  drawMs 57.7[56-59]  maxGap 80.1[72-82]
+== nograin dsf3 cpu1
+theme: cpu 1670.0[1490-1760]  longTask 73.7[19-98]  script 102.3[47-124]  style 45.8[45-46]  layout 3.1[2-4]  raster 191.0[158-249]  rasterTasks 550.0[542-562]  frames 48.0[48-50]  drawMs 0.3[0-0]  maxGap 154.1[43-172]
+nav:caselogs: cpu 1380.0[1340-1400]  longTask 14.7[13-20]  script 37.4[32-40]  style 11.2[11-12]  layout 19.4[18-23]  raster 44.2[42-46]  rasterTasks 357.0[338-357]  frames 42.0[41-44]  drawMs 0.3[0-0]  maxGap 89.4[85-98]
+scroll: cpu 1610.0[1590-1730]  longTask 2.6[2-3]  script 0.0[0-0]  style 0.0[0-0]  layout 0.0[0-0]  raster 40.4[36-44]  rasterTasks 232.0[232-232]  frames 18.0[16-20]  drawMs 60.2[57-72]  maxGap 81.9[72-93]

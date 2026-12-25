@@ -1,0 +1,18 @@
+ok   home: no endless animation
+ok   caselogs: no endless animation
+ok   admin: no endless animation
+ok   rotation: no endless animation
+ok   fellowship: no endless animation
+ok   heatmap: no endless animation
+ok   first visit: dot pulses on arrival
+ok   first visit: dot is at rest within 5s
+ok   first visit: resting dot is solid green
+ok   return visit: dot pulses on arrival
+ok   return visit: dot is at rest within 5s
+ok   return visit: resting dot is solid green
+ok   dictation closed: indicator not animating
+ok   dictation open: indicator animating
+ok   dictation closed again: indicator not animating
+ok   reduced motion: dot never pulses
+ok   reduced motion: dot is solid green
+all passed

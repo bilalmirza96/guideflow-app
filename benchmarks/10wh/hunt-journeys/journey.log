@@ -1,0 +1,120 @@
+cpu1 fast download=guideflow-cases-2026-12-25.csv badge=0
+┌─────────┬──────────────────────────┬──────┬──────┬────────┬────────┬───────┐
+│ (index) │ n                        │ el   │ task │ script │ layout │ style │
+├─────────┼──────────────────────────┼──────┼──────┼────────┼────────┼───────┤
+│ 0       │ 'load'                   │ 100  │ 302  │ 27     │ 23     │ 8     │
+│ 1       │ 'type email'             │ 42   │ 21   │ 1      │ 3      │ 1     │
+│ 2       │ 'login submit'           │ 1844 │ 56   │ 2      │ 4      │ 8     │
+│ 3       │ 'verify link'            │ 35   │ 54   │ 1      │ 2      │ 4     │
+│ 4       │ 'onb 1'                  │ 53   │ 43   │ 1      │ 7      │ 4     │
+│ 5       │ 'onb 2'                  │ 36   │ 48   │ 1      │ 7      │ 7     │
+│ 6       │ 'onb 3'                  │ 44   │ 42   │ 0      │ 7      │ 4     │
+│ 7       │ 'onb 4'                  │ 36   │ 42   │ 0      │ 8      │ 4     │
+│ 8       │ 'finish onb -> rotation' │ 44   │ 212  │ 30     │ 18     │ 12    │
+│ 9       │ '-> case log'            │ 319  │ 276  │ 49     │ 28     │ 20    │
+│ 10      │ 'fill case'              │ 65   │ 35   │ 0      │ 5      │ 2     │
+│ 11      │ 'submit case'            │ 39   │ 143  │ 19     │ 16     │ 7     │
+│ 12      │ 'send EPA'               │ 23   │ 12   │ 1      │ 1      │ 1     │
+│ 13      │ 'export CSV'             │ 29   │ 32   │ 1      │ 0      │ 4     │
+│ 14      │ '-> guidelines'          │ 49   │ 65   │ 11     │ 3      │ 8     │
+└─────────┴──────────────────────────┴──────┴──────┴────────┴────────┴───────┘
+  119ms load                     MinorGC 1 > MinorGC 1 > V8.GC_SCAVENGER 1
+   50ms finish onb -> rotation   TimerFire 49 > MinorGC 2 > V8.GC_SCAVENGER 2
+   22ms load                     Layout 21 > UpdateLayoutTree 0 > EventDispatch 0
+   21ms finish onb -> rotation   Layout 15 > UpdateLayoutTree 2 > EventDispatch 1
+   18ms load                     EvaluateScript 16
+   16ms -> case log              TimerFire 16 > Layout 0 > UpdateLayoutTree 0
+   16ms -> guidelines            EventDispatch 9 > FunctionCall(onclick) 9 > Layout 3
+   15ms verify link              PrePaint 4 > PrePaint 3 > Layout 0
+   13ms load                     UpdateLayoutTree 5 > EventDispatch 3 > FunctionCall 3
+   13ms load                     EventDispatch 10 > EvaluateScript 3 > ParseHTML 0
+cpu1 fast download=guideflow-cases-2026-12-25.csv badge=0
+┌─────────┬──────────────────────────┬──────┬──────┬────────┬────────┬───────┐
+│ (index) │ n                        │ el   │ task │ script │ layout │ style │
+├─────────┼──────────────────────────┼──────┼──────┼────────┼────────┼───────┤
+│ 0       │ 'load'                   │ 116  │ 262  │ 33     │ 20     │ 9     │
+│ 1       │ 'type email'             │ 32   │ 17   │ 1      │ 2      │ 1     │
+│ 2       │ 'login submit'           │ 1830 │ 45   │ 2      │ 4      │ 6     │
+│ 3       │ 'verify link'            │ 36   │ 36   │ 1      │ 2      │ 3     │
+│ 4       │ 'onb 1'                  │ 49   │ 30   │ 0      │ 4      │ 2     │
+│ 5       │ 'onb 2'                  │ 20   │ 34   │ 1      │ 4      │ 5     │
+│ 6       │ 'onb 3'                  │ 29   │ 29   │ 0      │ 5      │ 3     │
+│ 7       │ 'onb 4'                  │ 28   │ 30   │ 0      │ 5      │ 2     │
+│ 8       │ 'finish onb -> rotation' │ 41   │ 183  │ 27     │ 14     │ 9     │
+│ 9       │ '-> case log'            │ 321  │ 231  │ 41     │ 25     │ 17    │
+│ 10      │ 'fill case'              │ 48   │ 28   │ 0      │ 4      │ 1     │
+│ 11      │ 'submit case'            │ 39   │ 117  │ 16     │ 12     │ 6     │
+│ 12      │ 'send EPA'               │ 28   │ 11   │ 1      │ 1      │ 1     │
+│ 13      │ 'export CSV'             │ 30   │ 30   │ 1      │ 0      │ 3     │
+│ 14      │ '-> guidelines'          │ 45   │ 60   │ 9      │ 3      │ 7     │
+└─────────┴──────────────────────────┴──────┴──────┴────────┴────────┴───────┘
+  106ms load                     MinorGC 1 > MinorGC 1 > V8.GC_SCAVENGER 1
+   46ms finish onb -> rotation   TimerFire 45 > MinorGC 2 > V8.GC_SCAVENGER 2
+   20ms load                     Layout 19 > UpdateLayoutTree 0 > EventDispatch 0
+   15ms finish onb -> rotation   Layout 12 > UpdateLayoutTree 2 > EventDispatch 1
+   14ms -> case log              TimerFire 13 > Layout 0 > Layout 0
+   13ms load                     UpdateLayoutTree 5 > ParseHTML 3 > EventDispatch 3
+   13ms -> guidelines            EventDispatch 8 > FunctionCall(onclick) 8 > Layout 2
+   12ms load                     EvaluateScript 12 > EventDispatch 0 > v8.compile 0
+   12ms load                     EvaluateScript 9
+   11ms finish onb -> rotation   FireAnimationFrame 4 > FunctionCall 4 > FireAnimationFrame 3
+cpu1 fast download=guideflow-cases-2026-12-25.csv badge=0
+┌─────────┬──────────────────────────┬──────┬──────┬────────┬────────┬───────┐
+│ (index) │ n                        │ el   │ task │ script │ layout │ style │
+├─────────┼──────────────────────────┼──────┼──────┼────────┼────────┼───────┤
+│ 0       │ 'load'                   │ 95   │ 278  │ 43     │ 20     │ 9     │
+│ 1       │ 'type email'             │ 44   │ 19   │ 1      │ 3      │ 1     │
+│ 2       │ 'login submit'           │ 1836 │ 50   │ 2      │ 4      │ 7     │
+│ 3       │ 'verify link'            │ 37   │ 36   │ 1      │ 2      │ 3     │
+│ 4       │ 'onb 1'                  │ 47   │ 39   │ 0      │ 6      │ 4     │
+│ 5       │ 'onb 2'                  │ 37   │ 41   │ 1      │ 6      │ 6     │
+│ 6       │ 'onb 3'                  │ 49   │ 38   │ 0      │ 7      │ 4     │
+│ 7       │ 'onb 4'                  │ 19   │ 32   │ 0      │ 6      │ 3     │
+│ 8       │ 'finish onb -> rotation' │ 49   │ 196  │ 29     │ 18     │ 10    │
+│ 9       │ '-> case log'            │ 319  │ 241  │ 41     │ 24     │ 18    │
+│ 10      │ 'fill case'              │ 57   │ 32   │ 0      │ 5      │ 1     │
+│ 11      │ 'submit case'            │ 45   │ 116  │ 15     │ 12     │ 6     │
+│ 12      │ 'send EPA'               │ 30   │ 10   │ 1      │ 0      │ 1     │
+│ 13      │ 'export CSV'             │ 29   │ 31   │ 1      │ 0      │ 3     │
+│ 14      │ '-> guidelines'          │ 47   │ 61   │ 10     │ 3      │ 7     │
+└─────────┴──────────────────────────┴──────┴──────┴────────┴────────┴───────┘
+  112ms load                     MinorGC 1 > MinorGC 1 > V8.GC_SCAVENGER 1
+   52ms finish onb -> rotation   TimerFire 51 > MinorGC 2 > V8.GC_SCAVENGER 2
+   21ms load                     EvaluateScript 21 > EventDispatch 0 > v8.compile 0
+   20ms finish onb -> rotation   Layout 15 > UpdateLayoutTree 3 > EventDispatch 1
+   18ms load                     Layout 17 > UpdateLayoutTree 0 > EventDispatch 0
+   14ms -> guidelines            EventDispatch 9 > FunctionCall(onclick) 9 > Layout 2
+   14ms -> case log              TimerFire 14 > Layout 0 > Layout 0
+   12ms load                     UpdateLayoutTree 4 > EventDispatch 3 > FunctionCall 3
+   12ms load                     EvaluateScript 11
+   11ms finish onb -> rotation   FireAnimationFrame 4 > FunctionCall 4 > FireAnimationFrame 3
+cpu4 fast download=guideflow-cases-2026-12-25.csv badge=0
+┌─────────┬──────────────────────────┬──────┬──────┬────────┬────────┬───────┐
+│ (index) │ n                        │ el   │ task │ script │ layout │ style │
+├─────────┼──────────────────────────┼──────┼──────┼────────┼────────┼───────┤
+│ 0       │ 'load'                   │ 362  │ 1168 │ 136    │ 53     │ 37    │
+│ 1       │ 'type email'             │ 137  │ 99   │ 4      │ 17     │ 4     │
+│ 2       │ 'login submit'           │ 1907 │ 172  │ 5      │ 12     │ 23    │
+│ 3       │ 'verify link'            │ 105  │ 140  │ 4      │ 8      │ 12    │
+│ 4       │ 'onb 1'                  │ 144  │ 148  │ 3      │ 26     │ 12    │
+│ 5       │ 'onb 2'                  │ 143  │ 204  │ 4      │ 29     │ 31    │
+│ 6       │ 'onb 3'                  │ 105  │ 148  │ 2      │ 35     │ 7     │
+│ 7       │ 'onb 4'                  │ 115  │ 140  │ 2      │ 26     │ 7     │
+│ 8       │ 'finish onb -> rotation' │ 140  │ 630  │ 105    │ 51     │ 32    │
+│ 9       │ '-> case log'            │ 400  │ 821  │ 151    │ 97     │ 60    │
+│ 10      │ 'fill case'              │ 190  │ 162  │ 1      │ 22     │ 7     │
+│ 11      │ 'submit case'            │ 117  │ 413  │ 65     │ 48     │ 22    │
+│ 12      │ 'send EPA'               │ 55   │ 38   │ 3      │ 1      │ 3     │
+│ 13      │ 'export CSV'             │ 74   │ 107  │ 3      │ 2      │ 12    │
+│ 14      │ '-> guidelines'          │ 145  │ 169  │ 43     │ 10     │ 23    │
+└─────────┴──────────────────────────┴──────┴──────┴────────┴────────┴───────┘
+  553ms load                     MinorGC 4 > V8.GC_SCAVENGER 4 > MinorGC 3
+  226ms finish onb -> rotation   TimerFire 221 > FunctionCall 3 > Layout 3
+   70ms finish onb -> rotation   Layout 37 > UpdateLayoutTree 14 > EventDispatch 5
+   66ms load                     Layout 28 > UpdateLayoutTree 12 > BeginRemoteFontLoad 2
+   65ms -> case log              FireAnimationFrame 50 > FunctionCall 50 > MajorGC 13
+   61ms -> guidelines            EventDispatch 38 > FunctionCall(onclick) 38 > Layout 9
+   57ms load                     Layout 18 > UpdateLayoutTree 4 > Paint 2
+   57ms -> case log              TimerFire 57 > Layout 2 > Layout 1
+   54ms finish onb -> rotation   FireAnimationFrame 19 > FunctionCall 19 > FireAnimationFrame 16
+   42ms onb 2                    UpdateLayoutTree 16 > Layout 5 > UpdateLayoutTree 3

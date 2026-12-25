@@ -1,0 +1,141 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#onb-service')[22m
+[2m    - locator resolved to <select id="onb-service">…</select>[22m
+[2m  - attempting select option action[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m      - waiting 100ms[22m
+[2m    60 × waiting for element to be visible and enabled[22m
+[2m       - element is not visible[22m
+[2m     - retrying select option action[22m
+[2m       - waiting 500ms[22m
+
+    at @WORK@/hunt-background/session.js:7:62 {
+  log: [
+    "  - waiting for locator('#onb-service')",
+    '    - locator resolved to <select id="onb-service">…</select>',
+    '  - attempting select option action',
+    '    2 × waiting for element to be visible and enabled',
+    '      - element is not visible',
+    '    - retrying select option action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible and enabled',
+    '      - element is not visible',
+    '    - retrying select option action',
+    '      - waiting 100ms',
+    '    60 × waiting for element to be visible and enabled',
+    '       - element is not visible',
+    '     - retrying select option action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js base fast 1 700 none 5 700
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#onb-service')[22m
+[2m    - locator resolved to <select id="onb-service">…</select>[22m
+[2m  - attempting select option action[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m      - waiting 100ms[22m
+[2m    60 × waiting for element to be visible and enabled[22m
+[2m       - element is not visible[22m
+[2m     - retrying select option action[22m
+[2m       - waiting 500ms[22m
+
+    at @WORK@/hunt-background/session.js:7:62 {
+  log: [
+    "  - waiting for locator('#onb-service')",
+    '    - locator resolved to <select id="onb-service">…</select>',
+    '  - attempting select option action',
+    '    2 × waiting for element to be visible and enabled',
+    '      - element is not visible',
+    '    - retrying select option action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible and enabled',
+    '      - element is not visible',
+    '    - retrying select option action',
+    '      - waiting 100ms',
+    '    60 × waiting for element to be visible and enabled',
+    '       - element is not visible',
+    '     - retrying select option action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js all fast 1 700 none 5 700
+   status: Via Behind the Knife []
+base 4g cpu4 700it cache:none | fetch() calls 8 [8-8] maxOverlap 2 [2-2] server hits 8 [8-8] wireKB 6419 [6419-6419] raw/gz KB 5231 802 | TBT ms 2388 [2207-2388] max task 780 [705-780]
+   status: Via Behind the Knife []
+base 4g cpu4 700it cache:1h | fetch() calls 8 [8-8] maxOverlap 2 [2-2] server hits 1 [1-1] wireKB 802 [802-802] raw/gz KB 5231 802 | TBT ms 5043 [5027-6192] max task 911 [711-1224]
+@WORK@/hunt-background/session.js:9
+ {const n=await p.evaluate(()=>__c);while(fin<n)await p.waitForTimeout(100)}await p.waitForTimeout(1500);
+                                             ^
+
+ReferenceError: fin is not defined
+    at @WORK@/hunt-background/session.js:9:46
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js all 4g 4 700 none 3 1500
+@WORK@/hunt-background/session.js:9
+ {const n=await p.evaluate(()=>__c);while(fin<n)await p.waitForTimeout(100)}await p.waitForTimeout(1500);
+                                             ^
+
+ReferenceError: fin is not defined
+    at @WORK@/hunt-background/session.js:9:46
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js memo,visible,dom fast 1 700 none 1 700
+admin email cell: [email protected] ms/buildDeadlineSection 2.44
+4g cpu4 login usable(DCL) with 1428 [1413-1430] without 1410 [1410-1429]
+@WORK@/hunt-background/session.js:9
+ {const n=await p.evaluate(()=>__c);while(fin<n)await p.waitForTimeout(100)}await p.waitForTimeout(1500);
+                                             ^
+
+ReferenceError: fin is not defined
+    at @WORK@/hunt-background/session.js:9:46
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js base 4g 4 700 none 2 1500
+@WORK@/hunt-background/session.js:9
+ {const n=await p.evaluate(()=>__c);while(fin<n)await p.waitForTimeout(100)}await p.waitForTimeout(1500);
+                                             ^
+
+ReferenceError: fin is not defined
+    at @WORK@/hunt-background/session.js:9:46
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js base slow3g 4 700 none 1 1500
+@WORK@/hunt-background/session.js:9
+ {const n=await p.evaluate(()=>__c);while(fin<n)await p.waitForTimeout(100)}await p.waitForTimeout(1500);
+                                             ^
+
+ReferenceError: fin is not defined
+    at @WORK@/hunt-background/session.js:9:46
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js base 4g 6 1000 1h 1 1500

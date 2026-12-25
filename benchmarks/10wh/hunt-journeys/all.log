@@ -1,0 +1,49 @@
+caselogs [
+  800,
+  2731,
+  'chart-donut@340',
+  'chart-trend@337',
+  'cl-metric@605',
+  'cl-metric@714',
+  'cl-metric@822',
+  'cl-metric@931',
+  'chart-roles@1085',
+  'cl-acgme-row@1100',
+  'f-proc@2281'
+]
+rotation [
+  800,
+  1991,
+  'chart-abdominal@310',
+  'chart-alimentary@310',
+  'chart-lap@513',
+  'chart-hernia@513',
+  'chart-bar-overall@292',
+  'chart-rot-trend@611',
+  'oncall-dot@857'
+]
+home [ 800, 1423, 'podcast-feed-content@868', 'deadline-section@1289' ]
+double click gap 100 bars stuck at 0: 18
+double click gap 150 bars stuck at 0: 3
+double click gap 200 bars stuck at 0: 3
+double click gap 250 bars stuck at 0: 3
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForTimeout: Target page, context or browser has been closed
+    at @WORK@/hunt-journeys/shot.js:6:174 {
+  log: []
+}
+
+Node.js v22.24.0
+OPERR case:filter page.waitForTimeout: Target page, context or browser has been closed
+OPERR home:search page.evaluate: TypeError: Cannot set properties of null (setting 'value')
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:1:62)
+    at eval (eval at <anonymous> (eval at eva
+OPERR home:service cdpSession.send: Protocol error (Page.startScreencast): Screencast is already active
+OPERR cmd:open cdpSession.send: Protocol error (Page.startScreencast): Screencast is already active
+OPERR cmd:close page.evaluate: TypeError: Cannot read properties of null (reading 'style')
+    at openCmd (http://127.0.0.1:37705/:2731:58)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:1)
+    at eval (<anon

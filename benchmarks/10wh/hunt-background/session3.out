@@ -1,0 +1,13 @@
+   status: Via Behind the Knife []
+base fast cpu1 700it cache:none | fetch() calls 8 [8-8] maxOverlap 2 [2-2] server hits 8 [8-8] wireKB 6419 [6419-6419] raw/gz KB 5231 802 | TBT ms 730 [687-806] max task 167 [154-174]
+   status: Via Behind the Knife []
+all fast cpu1 700it cache:none | fetch() calls 1 [1-1] maxOverlap 1 [1-1] server hits 1 [1-1] wireKB 802 [802-802] raw/gz KB 5231 802 | TBT ms 7 [5-11] max task 57 [55-61]
+@WORK@/hunt-background/session.js:9
+ {const n=await p.evaluate(()=>__c);while(fin<n)await p.waitForTimeout(100)}await p.waitForTimeout(1500);
+                                             ^
+
+ReferenceError: fin is not defined
+    at @WORK@/hunt-background/session.js:9:46
+
+Node.js v22.24.0
+ERR/TIMEOUT session.js base slow3g 4 100 1h 1 1500

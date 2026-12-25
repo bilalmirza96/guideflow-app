@@ -1,0 +1,25 @@
+base {"focus":"login-email","onb":true,"rotation":6,"caselogs":[true,9],"home":[true,9],"admin":[true,9],"fellowship":[true,9],"heatmap":[true,9],"dl":1,"pod":5,"theme":9,"csv":"d4ff9f5a"} errs []
+fix {"focus":"login-email","onb":true,"rotation":6,"caselogs":[true,9],"home":[true,9],"admin":[true,9],"fellowship":[true,9],"heatmap":[true,9],"dl":1,"pod":5,"theme":9,"csv":"d4ff9f5a"} errs []
+shot login identical
+shot onboarding identical
+shot rotation identical
+shot caselogs identical
+shot home identical
+shot admin identical
+shot fellowship identical
+shot heatmap identical
+shot caselogs-light identical
+pages-base guidelines visible page-home charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages-base caselogs visible page-caselogs charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages-base admin visible page-admin charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages-base rotation visible page-rotation charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages-base fellowship visible page-fellowship charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages-base heatmap visible page-heatmap charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages-base login visible page-login charts 0 ["Cannot set properties of null (setting 'innerHTML')"]
+pages guidelines visible page-home charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages caselogs visible page-caselogs charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages admin visible page-admin charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages rotation visible page-rotation charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages fellowship visible page-fellowship charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages heatmap visible page-heatmap charts 0 ["Cannot read properties of null (reading 'addEventListener')"]
+pages login visible page-login charts 0 ["Cannot set properties of null (setting 'innerHTML')"]

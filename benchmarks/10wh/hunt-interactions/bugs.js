@@ -1,0 +1,10 @@
+const {chromium}=require('playwright'),S=require('../harness/server');(async()=>{const s=await S.start(process.argv[2]||__dirname+'/base',{feedItems:5});const b=await chromium.launch({args:s.args}),p=await b.newPage({acceptDownloads:true});const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(s.url);await p.waitForTimeout(600);
+await p.evaluate("isLoggedIn=true;navigate('caselogs')");await p.waitForTimeout(500);
+const F=(x)=>p.evaluate(x=>{for(const k in x)document.getElementById(k).value=x[k]},x);
+await F({'f-proc':'Whipple','f-role':'SJ','f-cat':'Abdominal','f-date':'2026-03-12'});await p.evaluate('submitCaseWithEpa();closeEpaModal(true)');console.log('EPA badges after op case:',await p.evaluate("document.querySelectorAll('.case-epa-badge').length"));
+await F({'f-bp-type':'Chest Tube','f-bp-date':'2026-03-13','f-bp-attending':'Dr. A'});await p.evaluate('submitBedside()');
+await F({'f-proc':'Colectomy','f-role':'SJ','f-cat':'Colon','f-date':'2026-03-12'});await p.evaluate('submitCaseWithEpa();closeEpaModal(true)');console.log('badge row:',await p.evaluate("[...document.querySelectorAll('.case-epa-badge')].map(b=>b.closest('tr').textContent)"));
+await F({'f-proc':'   ','f-role':'SJ','f-date':'2026-03-12'});await p.evaluate('submitCaseWithEpa()');console.log('blank proc: modal visible',await p.evaluate("getComputedStyle(document.getElementById('epa-modal')).display"));await p.evaluate('closeEpaModal(false)');
+const [d]=await Promise.all([p.waitForEvent('download'),p.evaluate('exportCasesCSV()')]);const t=require('fs').readFileSync(await d.path(),'utf8').split('\r\n');console.log(t.length-1,'rows');console.log(t[0]);console.log(t[1]);console.log(t.at(-1));
+errs.length=0;await p.keyboard.press('Escape');await p.keyboard.press('Control+k');await p.waitForTimeout(100);console.log('Esc/Ctrl-K errors',errs,'nav-search els',await p.evaluate("document.querySelectorAll('.nav-search').length+'/'+document.querySelectorAll('.search-input').length+'/svc'+document.querySelectorAll('.service-item').length"));
+await b.close();s.stop();process.exit()})()

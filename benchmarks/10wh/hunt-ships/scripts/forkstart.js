@@ -1,0 +1,8 @@
+const H='@WORK@/harness/',{chromium}=require('playwright'),S=require(H+'server');
+const med=a=>{a=a.slice().sort((x,y)=>x-y);return Math.round(a[a.length>>1])+' ['+Math.round(a[0])+'-'+Math.round(a[a.length-1])+']'};
+(async()=>{for(const root of process.argv.slice(2)){const s=await S.start(root,{feedItems:50});
+ for(const cdn of ['ok','hang']){s.state.cdn=cdn;const F=[],errs=new Set;let never=0;for(let i=0;i<(cdn==='ok'?5:2);i++){const b=await chromium.launch({args:s.args}),p=await b.newPage({viewport:{width:1280,height:800}});p.on('pageerror',e=>errs.add(e.message.slice(0,80)));await S.throttle(p,{net:'4g',cpu:4});p.goto(s.url,{waitUntil:'commit'}).catch(()=>{});
+  try{await p.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint')[0],null,{timeout:12000});F.push(await p.evaluate(()=>performance.getEntriesByName('first-contentful-paint')[0].startTime));
+   if(cdn==='ok'&&i===0){await p.waitForTimeout(1500);const o=await p.evaluate(async()=>{isLoggedIn=true;const o={};for(const k of ['landing','rotation','caselogs']){navigate(k);await new Promise(r=>setTimeout(r,1500));o[k]=[(document.querySelector('.page.active')||{}).id,document.getAnimations().filter(a=>a.effect.getTiming().iterations===Infinity&&a.effect.target&&a.effect.target.checkVisibility()).length]}return o});console.log('  pages [active, infinite anims]',JSON.stringify(o),'feed reqs',s.log.filter(l=>/allorigins/.test(l.host)).length)}
+  }catch(e){never++}await b.close()}
+  console.log(root.split('/').slice(-2).join('/'),'cdn',cdn,'4g cpu4 FCP',F.length?med(F):'','no paint in 12s:',never,'errs',[...errs])}s.stop()}process.exit()})()

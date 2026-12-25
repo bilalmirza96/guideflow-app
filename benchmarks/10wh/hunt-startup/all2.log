@@ -1,0 +1,40 @@
+base            4g/cpu4 hang=chart+rss+papa+df+fonts setup=0 FCP NEVER | loginSeen NEVER | usable NEVER | painted-first:
+base            4g/cpu4 hang=fonts setup=0 FCP NEVER | loginSeen NEVER | usable NEVER | painted-first:
+base            4g/cpu4 hang=papa setup=0 FCP NEVER | loginSeen NEVER | usable NEVER | painted-first:
+nofonts         4g/cpu4 hang=chart+rss+papa+df setup=0 FCP NEVER | loginSeen NEVER | usable NEVER | painted-first:
+noscripts       4g/cpu4 hang=fonts setup=0 FCP NEVER | loginSeen NEVER | usable NEVER | painted-first:
+defer           4g/cpu4 hang=chart+rss+papa+df setup=0 FCP 520 [516-520] | loginSeen NEVER | usable NEVER | painted-first:page-home
+lazy            4g/cpu4 hang=chart+rss+papa+df+fonts setup=0 FCP 320 [300-332] | loginSeen 408 [396-446] | usable 446 [426-459] | painted-first:login
+none            4g/cpu4 hang=chart+rss+papa+df+fonts setup=0 FCP 320 [312-368] | loginSeen 486 [463-496] | usable 486 [463-496] | painted-first:page-home
+only-chart      4g/cpu4 hang=- setup=0 FCP 872 [860-888] | loginSeen 976 [958-983] | usable 976 [958-983] | painted-first:page-home,login
+only-rss        4g/cpu4 hang=- setup=0 FCP 844 [824-864] | loginSeen 936 [897-1027] | usable 936 [897-1027] | painted-first:login,page-home
+only-papa       4g/cpu4 hang=- setup=0 FCP 544 [496-588] | loginSeen 638 [600-642] | usable 638 [600-642] | painted-first:page-home,login
+only-df         4g/cpu4 hang=- setup=0 FCP 656 [644-704] | loginSeen 741 [705-769] | usable 741 [705-769] | painted-first:page-home,login
+defer           4g/cpu4 hang=- setup=0 FCP 528 [516-548] | loginSeen 1316 [1305-1334] | usable 1316 [1305-1334] | painted-first:page-home
+defer-afont     4g/cpu4 hang=- setup=0 FCP 340 [328-380] | loginSeen 1328 [1313-1331] | usable 1328 [1313-1331] | painted-first:page-home
+afont           4g/cpu4 hang=- setup=0 FCP 1328 [1324-1344] | loginSeen 1530 [1502-1540] | usable 1530 [1502-1540] | painted-first:page-home,login
+base            slow3g/cpu4 hang=- setup=0 FCP 4660 [4656-4664] | loginSeen 4802 [4785-4815] | usable 4802 [4785-4815] | painted-first:login,page-home
+noscripts       slow3g/cpu4 hang=- setup=0 FCP 1096 [1092-1104] | loginSeen 1645 [1631-1674] | usable 1645 [1631-1674] | painted-first:page-home
+nofonts         slow3g/cpu4 hang=- setup=0 FCP 4628 [4620-4640] | loginSeen 4750 [4723-4777] | usable 4750 [4723-4777] | painted-first:page-home,login
+none            slow3g/cpu4 hang=- setup=0 FCP 700 [692-716] | loginSeen 1318 [1303-1340] | usable 1318 [1304-1340] | painted-first:page-home
+lazy            slow3g/cpu4 hang=- setup=0 FCP 712 [696-720] | loginSeen 1033 [1026-1040] | usable 1357 [1346-1363] | painted-first:
+defer-afont     slow3g/cpu4 hang=- setup=0 FCP 704 [696-708] | loginSeen 4757 [4753-4793] | usable 4757 [4753-4793] | painted-first:page-home
+base            fast/cpu1 hang=- setup=0 REPEAT FCP 108 [84-116] | loginSeen 129 [100-152] | usable 129 [100-152] | painted-first:login
+none            fast/cpu1 hang=- setup=0 REPEAT FCP 76 [64-80] | loginSeen 90 [76-97] | usable 90 [76-97] | painted-first:login
+lazy            fast/cpu1 hang=- setup=0 REPEAT FCP 80 [72-88] | loginSeen 97 [92-126] | usable 97 [92-126] | painted-first:login
+base            4g/cpu4 hang=- setup=0 REPEAT FCP 164 [164-168] | loginSeen 251 [235-273] | usable 251 [235-273] | painted-first:login,page-home
+lazy            4g/cpu4 hang=- setup=0 REPEAT FCP 136 [128-152] | loginSeen 196 [192-239] | usable 196 [192-239] | painted-first:login
+base            4g/cpu4 hang=- setup=450 FCP 1360 [1336-1364] | loginSeen 1495 [1484-1608] | usable 1495 [1484-1608] | painted-first:login,page-home
+lazy            4g/cpu4 hang=- setup=450 FCP 328 [304-344] | loginSeen 408 [382-414] | usable 444 [419-456] | painted-first:login
+nofonts         4g/cpu4 hang=- setup=450 FCP 1340 [1320-1352] | loginSeen 1465 [1453-1516] | usable 1465 [1453-1516] | painted-first:page-home
+lazy-min        4g/cpu4 hang=- setup=0 FCP 308 [304-348] | loginSeen 456 [438-464] | usable 506 [493-528] | painted-first:login
+none-min        4g/cpu4 hang=- setup=0 FCP 380 [336-404] | loginSeen 505 [467-517] | usable 505 [467-517] | painted-first:page-home,login
+no-chart        4g/cpu4 hang=- setup=0 FCP 1060 [1024-1096] | loginSeen 1158 [1111-1225] | usable 1158 [1111-1225] | painted-first:login,page-home
+no-rss          4g/cpu4 hang=- setup=0 FCP 1036 [1020-1200] | loginSeen 1198 [1194-1272] | usable 1198 [1194-1272] | painted-first:login,page-home
+no-papa         4g/cpu4 hang=- setup=0 FCP 1304 [1296-1308] | loginSeen 1454 [1407-1501] | usable 1454 [1407-1501] | painted-first:page-home,login
+no-df           4g/cpu4 hang=- setup=0 FCP 1208 [1200-1272] | loginSeen 1390 [1371-1478] | usable 1390 [1371-1478] | painted-first:page-home
+only-chart      slow3g/cpu4 hang=- setup=0 FCP 2840 [2812-2868] | loginSeen 2914 [2896-2941] | usable 2914 [2896-2941] | painted-first:page-home,login
+only-rss        slow3g/cpu4 hang=- setup=0 FCP 2592 [2592-2660] | loginSeen 2674 [2659-2711] | usable 2674 [2659-2711] | painted-first:login
+only-papa       slow3g/cpu4 hang=- setup=0 FCP 1316 [1268-1336] | loginSeen 1520 [1513-1524] | usable 1520 [1514-1524] | painted-first:page-home
+only-df         slow3g/cpu4 hang=- setup=0 FCP 1912 [1896-1924] | loginSeen 2011 [1985-2080] | usable 2011 [1985-2081] | painted-first:login,page-home
+ALLDONE

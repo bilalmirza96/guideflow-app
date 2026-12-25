@@ -1,0 +1,3 @@
+// raster cost of the first paint, and after resize; per variant
+const L=require('./lib');const {chromium}=require('playwright');(async()=>{for(const dsf of [1,3])for(const v of ['base','nograin','pnggrain']){const r=[],z=[],mx=[];for(let i=0;i<5;i++){const o=await L.open(v,{dsf});const f=ev=>ev.filter(e=>e.ph==='X'&&e.name==='RasterTask').map(e=>e.dur/1e3);let ev=await L.trace(o.b,o.p,async()=>{await o.p.reload();await o.p.waitForTimeout(700)});let t=f(ev);r.push(t.reduce((a,b)=>a+b,0));mx.push(Math.max(...t));await o.close()}
+const s=a=>`${L.med(a).toFixed(0)} [${Math.min(...a).toFixed(0)}-${Math.max(...a).toFixed(0)}]`;console.log(`dsf${dsf} ${v} load raster ms ${s(r)} maxTask ${s(mx)}`)}process.exit()})()

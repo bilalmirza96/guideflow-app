@@ -1,0 +1,107 @@
+--- a
++++ b
+@@ -5,11 +5,12 @@
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ <title>GuideFlow</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com"/>
+-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/rss-parser/3.13.0/rss-parser.min.js"></script>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/date-fns/3.6.0/cdn.min.js"></script>
++<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
++<script>
++const LIB={chart:'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',rss:'https://cdnjs.cloudflare.com/ajax/libs/rss-parser/3.13.0/rss-parser.min.js',papa:'https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js',df:'https://cdnjs.cloudflare.com/ajax/libs/date-fns/3.6.0/cdn.min.js'},_lib={};
++function need(k){return _lib[k]||(_lib[k]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=LIB[k];s.onload=ok;s.onerror=()=>{delete _lib[k];s.remove();no(new Error('lib '+k))};document.head.appendChild(s)}))}
++addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(()=>{for(const k in LIB){const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=LIB[k];document.head.appendChild(l)}}));
++</script>
+ <!-- SECTION:styles START -->
+ <style>
+ [data-theme="dark"]{
+@@ -690,7 +691,7 @@
+ </style>
+ <!-- SECTION:styles END -->
+ </head>
+-<body>
++<body class="on-login">
+ <div class="toast" id="toast"></div>
+ <!-- SECTION:nav START -->
+ <nav><div class="nav-logo" onclick="navigate('home')" role="button" tabindex="0"><div class="logo-mark"><span>G</span></div><span class="logo-name">GuideFlow</span><span class="logo-divider nav-app-parts">/</span><div class="service-switcher nav-app-parts"><button class="service-btn" aria-expanded="false"><span id="service-label">General Surgery</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button><div class="service-dropdown"><div class="dd-label">Services</div><a class="dd-item service-item dd-active" href="#" data-service="General Surgery"><span class="dd-dot"></span>General Surgery</a><a class="dd-item service-item" href="#" data-service="Medicine"><span class="dd-dot"></span>Medicine</a><a class="dd-item service-item" href="#" data-service="Emergency Medicine"><span class="dd-dot"></span>Emergency Medicine</a><a class="dd-item service-item" href="#" data-service="Urology"><span class="dd-dot"></span>Urology</a><a class="dd-item service-item" href="#" data-service="Cardiology"><span class="dd-dot"></span>Cardiology</a><a class="dd-item service-item" href="#" data-service="Neurology"><span class="dd-dot"></span>Neurology</a><a class="dd-item service-item" href="#" data-service="NICU"><span class="dd-dot"></span>NICU</a><a class="dd-item service-item" href="#" data-service="Pharmacy"><span class="dd-dot"></span>Pharmacy</a><a class="dd-item service-item" href="#" data-service="Palliative Care"><span class="dd-dot"></span>Palliative Care</a></div></div></div><div class="nav-center nav-app-parts"><div class="nav-item" style="display:none;"><button class="nav-btn" id="nav-rotation" onclick="navigate('rotation')" aria-expanded="false">Rotation</button></div><div class="nav-item"><button class="nav-btn" id="nav-guidelines" onclick="navigate('home')" aria-expanded="false">Guidelines <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button><div class="dropdown"><div class="dd-label">Specialties</div><a class="dd-item" href="#" onclick="navigate('home');return false;"><span class="dd-dot"></span>Emergency</a><a class="dd-item" href="#" onclick="navigate('home');return false;"><span class="dd-dot"></span>Surgery</a><a class="dd-item" href="#" onclick="navigate('home');return false;"><span class="dd-dot"></span>Pharmacy</a><a class="dd-item" href="#" onclick="navigate('home');return false;"><span class="dd-dot"></span>Neurology</a><div class="dd-divider"></div><a class="dd-item" href="#" onclick="navigate('home');return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>View All</a></div></div><div class="nav-item"><button class="nav-btn" id="nav-directory" onclick="showToast('On-Call Directory — coming soon')" aria-expanded="false">Directory <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button><div class="dropdown"><div class="dd-label">Contacts</div><a class="dd-item" href="#" onclick="showToast('On-Call Directory — coming soon');return false;"><span class="dd-dot"></span>On-Call Directory</a><a class="dd-item" href="#" onclick="showToast('Service Contacts — coming soon');return false;"><span class="dd-dot"></span>Service Contacts</a></div></div><div class="nav-item"><button class="nav-btn" id="nav-analytics" aria-expanded="false">Analytics <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button><div class="dropdown"><div class="dd-label">Reports</div><a class="dd-item" id="dd-caselogs" href="#" onclick="navigate('caselogs');return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Case Logs</a><a class="dd-item" href="#"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Search Analytics</a><div class="dd-divider"></div>
+@@ -799,7 +800,7 @@
+ <!-- SECTION:sidebar:admin END -->
+ </aside>
+ <!-- SECTION:page:home START -->
+-<div class="page active" id="page-home"><div class="main"><div class="home-header">
++<div class="page" id="page-home"><div class="main"><div class="home-header">
+   <div><span class="home-rotation-label">General Surgery Rotation</span><span class="home-rotation-dates">Jan 6 – Mar 27, 2026</span></div>
+   <div class="search-bar-compact" onclick="openCmd()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span style="flex:1;font-size:13px;color:var(--text-3);">Search...</span><span class="kbd">⌘K</span></div>
+ </div><div class="cards-grid"><a class="card" href="#" onclick="navigate('caselogs');return false;"><div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="card-body"><div class="card-stat">127 cases</div><div class="card-title">Case Logs</div><div class="card-desc" style="font-size:13px;">ACGME category tracking</div></div><svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="card" href="#"><div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 5.36 5.36l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 15.92z"/></svg></div><div class="card-body"><div class="card-stat">3 on-call</div><div class="card-title">On-Call Directory</div><div class="card-desc" style="font-size:13px;">Attendings &amp; service numbers</div></div><svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div><div class="sep-labeled"><span class="sep-label">Most Recent</span><div class="sep-line"></div></div><div class="sec-hd" style="display:none"><span class="sec-label">Most Recent</span><div class="view-toggle"><button class="view-btn active" onclick="setView('list',this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>List</button><button class="view-btn" onclick="setView('grid',this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Grid</button></div></div><div class="list-card" id="list-view">
+@@ -1886,14 +1887,13 @@
+ <!-- SECTION:footer END -->
+ 
+ <!-- SECTION:page:login START -->
+-<div class="page" id="page-login"><div class="login-page-wrap"><div class="login-wrapper"><div class="hospital-badge"><div class="hospital-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1M9 13h1M9 17h1"/></svg></div><span class="hospital-name-badge">University of Arizona</span></div><div class="login-card"><div class="login-form-inner" id="login-form"><h1 class="login-title">Sign in</h1><p class="login-sub">Enter your university email and we'll send you a magic link — no password needed.</p><div class="login-field"><label class="field-label" for="login-email">Email address</label><input class="login-field-input" id="login-email" type="email" placeholder="netid@arizona.edu" autocomplete="email"/><span class="login-hint">Use the email associated with your university account.</span><span class="login-error" id="login-email-error"></span></div><button class="login-btn" id="login-submit-btn" onclick="handleLoginSubmit()"><span class="login-btn-text">Send magic link</span><div class="login-spinner"></div></button><div class="login-divider"><div class="login-divider-line"></div><span class="login-divider-text">Or</span><div class="login-divider-line"></div></div><div class="login-footer"><p class="login-footer-text">Don't have an account? Contact your <a class="login-footer-link" href="#">program admin</a> to get access.</p></div></div><div class="confirm-view" id="confirm-view"><div class="confirm-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg></div><h2 class="confirm-title">Check your email</h2><p class="confirm-sub">We sent a magic link to</p><p class="confirm-email" id="confirm-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4831273d083b3c25212b20292d243b66273a2f">[email&#160;protected]</a></p><p class="confirm-note">Click the link in the email to sign in. The link expires in 15 minutes.</p><button class="btn-ghost" onclick="backToLoginForm()">Use a different email</button><div class="resend-row"><button class="resend-btn" id="resend-btn" disabled onclick="handleResend()">Resend link</button><span class="resend-timer" id="resend-timer">0:30</span></div></div></div></div></div></div>
++<div class="page active" id="page-login"><div class="login-page-wrap"><div class="login-wrapper"><div class="hospital-badge"><div class="hospital-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1M9 13h1M9 17h1"/></svg></div><span class="hospital-name-badge">University of Arizona</span></div><div class="login-card"><div class="login-form-inner" id="login-form"><h1 class="login-title">Sign in</h1><p class="login-sub">Enter your university email and we'll send you a magic link — no password needed.</p><div class="login-field"><label class="field-label" for="login-email">Email address</label><input class="login-field-input" id="login-email" type="email" placeholder="netid@arizona.edu" autocomplete="email"/><span class="login-hint">Use the email associated with your university account.</span><span class="login-error" id="login-email-error"></span></div><button class="login-btn" id="login-submit-btn" onclick="handleLoginSubmit()"><span class="login-btn-text">Send magic link</span><div class="login-spinner"></div></button><div class="login-divider"><div class="login-divider-line"></div><span class="login-divider-text">Or</span><div class="login-divider-line"></div></div><div class="login-footer"><p class="login-footer-text">Don't have an account? Contact your <a class="login-footer-link" href="#">program admin</a> to get access.</p></div></div><div class="confirm-view" id="confirm-view"><div class="confirm-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg></div><h2 class="confirm-title">Check your email</h2><p class="confirm-sub">We sent a magic link to</p><p class="confirm-email" id="confirm-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4831273d083b3c25212b20292d243b66273a2f">[email&#160;protected]</a></p><p class="confirm-note">Click the link in the email to sign in. The link expires in 15 minutes.</p><button class="btn-ghost" onclick="backToLoginForm()">Use a different email</button><div class="resend-row"><button class="resend-btn" id="resend-btn" disabled onclick="handleResend()">Resend link</button><span class="resend-timer" id="resend-timer">0:30</span></div></div></div></div></div></div>
+ <!-- SECTION:page:login END -->
+ 
+ <!-- SECTION:page:onboarding START -->
+ <div class="page" id="page-onboarding"></div>
+ <!-- SECTION:page:onboarding END -->
+ 
+-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+ <!-- SECTION:scripts START -->
+ <script>
+ const ALLOWED_DOMAINS=['arizona.edu','email.arizona.edu','surgery.arizona.edu'];
+@@ -1903,6 +1903,7 @@
+ const acgmeData=[{name:'Abdominal',min:250,logged:34},{name:'Alimentary Tract',min:180,logged:28},{name:'Laparoscopic',min:175,logged:30},{name:'Endoscopy',min:85,logged:22},{name:'Vascular',min:50,logged:8},{name:'Trauma',min:50,logged:9},{name:'Surgical Crit Care',min:40,logged:12},{name:'Breast',min:40,logged:6},{name:'Skin / Soft Tissue',min:25,logged:11},{name:'Head & Neck',min:25,logged:5},{name:'Thoracic',min:20,logged:2},{name:'Pediatric',min:20,logged:4},{name:'Endocrine',min:15,logged:4},{name:'Plastic',min:10,logged:2}];
+ let rotChartsBuilt=false;
+ function buildRotationCharts(){
++  if(!window.Chart){need('chart').then(buildRotationCharts,()=>{});return}
+   if(rotChartsBuilt)return;rotChartsBuilt=true;
+   const isDark=!document.body.classList.contains('light');
+   const gridColor=isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.08)';
+@@ -1932,7 +1933,8 @@
+ const diff=d.logged-bench;const deltaClass=diff>=0?'ahead':'behind';const deltaText=diff>=0?'+'+diff+' ahead':Math.abs(diff)+' behind';
+ c.innerHTML+=`<div class="cl-acgme-row"><span class="cl-acgme-name">${d.name}</span><div class="cl-acgme-bar-wrap"><div class="cl-acgme-bar-fill ${cls}" style="width:${pct}%"></div></div><span class="cl-acgme-count${met?' met':''}">${d.logged} / ${d.min}</span><span class="cl-acgme-pct">${Math.round(pct)}%</span><span class="cl-acgme-delta ${deltaClass}">${deltaText}</span></div>`})}
+ function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+-function initCharts(){
++function initCharts(){need("chart").then(drawCharts,()=>showToast("Charts unavailable"))}
++function drawCharts(){
+ if(chartDonut)chartDonut.destroy();if(chartTrend)chartTrend.destroy();if(chartRoles)chartRoles.destroy();
+ const fill=getCSS('--chart-donut-fill'),bg=getCSS('--chart-donut-bg'),barC=getCSS('--chart-bar'),barH=getCSS('--chart-bar-hi'),txt3=getCSS('--text-3'),border=getCSS('--border');
+ const rSC=getCSS('--chart-role-sc'),rSJ=getCSS('--chart-role-sj'),rTA=getCSS('--chart-role-ta'),rFA=getCSS('--chart-role-fa');
+@@ -2320,6 +2322,7 @@
+   try {
+     const res = await fetch(BTK_PROXY);
+     const data = await res.json();
++    await need('rss');
+     const parser = new RSSParser({
+       customFields: { item: [['itunes:duration','duration'],['itunes:summary','summary'],['itunes:image','image']] }
+     });
+@@ -2380,7 +2383,8 @@
+ }
+ 
+ // ── PAPAPARSE — ACGME CSV Export ───────────────────────────────────────────
+-function exportCasesCSV() {
++async function exportCasesCSV() {
++  try{await need('papa')}catch(e){return showToast('Export unavailable, try again')}
+   const rows = [];
+   const tableRows = document.querySelectorAll('#cases-tbody tr');
+ 
+@@ -2457,6 +2461,7 @@
+ ];
+ 
+ function buildDeadlineSection() {
++  if(!window.dateFns){need('df').then(buildDeadlineSection,()=>{});return}
+   let container = document.getElementById('deadline-section');
+   if (!container) return;
+ 
+@@ -2644,7 +2649,7 @@
+ </div></div>`;
+ }
+ 
+-document.addEventListener('DOMContentLoaded',function(){buildACGMEBars();buildDeadlines();buildOnboardingPage();navigate(isLoggedIn?'rotation':'login');const lb=document.getElementById('nav-login-btn');lb.textContent=isLoggedIn?'Logout':'Login';document.getElementById('nav-avatar').style.display=isLoggedIn?'':'none';setTimeout(function(){loadBTKFeed();buildDeadlineSection();},200);});
++document.addEventListener('DOMContentLoaded',function(){buildACGMEBars();buildDeadlines();buildOnboardingPage();navigate(isLoggedIn?'rotation':'login');const lb=document.getElementById('nav-login-btn');lb.textContent=isLoggedIn?'Logout':'Login';document.getElementById('nav-avatar').style.display=isLoggedIn?'':'none';});
+ function handleAddContact(btn){btn.disabled=true;btn.textContent='Adding...';setTimeout(function(){btn.disabled=false;btn.textContent='Add Contact';showToast('Contact added')},800)}
+ (function(){var si=document.querySelector('.search-input');if(!si)return;si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();var listRows=document.querySelectorAll('#list-view .list-row');var gridCards=document.querySelectorAll('#grid-view .guide-card');var matchCount=0;listRows.forEach(function(r){var name=r.querySelector('.list-name');var show=!q||name.textContent.toLowerCase().includes(q);r.style.display=show?'':'none';if(show)matchCount++});gridCards.forEach(function(c){var title=c.querySelector('.guide-title');var show=!q||title.textContent.toLowerCase().includes(q);c.style.display=show?'':'none'});var lv=document.getElementById('list-view');var gv=document.getElementById('grid-view');var existingEmpty=document.querySelectorAll('.empty-search');existingEmpty.forEach(function(e){e.remove()});if(q&&matchCount===0){var msg=document.createElement('div');msg.className='empty-search';msg.textContent='No guidelines found for "'+si.value.trim()+'"';lv.appendChild(msg.cloneNode(true));gv.appendChild(msg)}})})();
+ // Keyboard support for role="button" elements and sidebar toggles

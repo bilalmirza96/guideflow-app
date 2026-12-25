@@ -1,0 +1,252 @@
+--- a
++++ b
+@@ -5,11 +5,8 @@
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ <title>GuideFlow</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com"/>
+-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/rss-parser/3.13.0/rss-parser.min.js"></script>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+-<script src="https://cdnjs.cloudflare.com/ajax/libs/date-fns/3.6.0/cdn.min.js"></script>
++<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
++<noscript><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/></noscript>
+ <!-- SECTION:styles START -->
+ <style>
+ [data-theme="dark"]{
+@@ -655,6 +652,10 @@
+ .podcast-ep-meta{font-size:12px;color:var(--text-3);}
+ .podcast-ep-duration{font-size:12px;color:var(--text-3);flex-shrink:0;font-variant-numeric:tabular-nums;}
+ 
++/* ON-CALL DOT: finite, so the page stops producing frames; 4s stays under the WCAG 2.2.2 5s limit */
++.oncall-dot{animation:pulse 2s 2;}
++@media (prefers-reduced-motion:reduce){.oncall-dot{animation:none;}}
++
+ /* CSV EXPORT BUTTON */
+ .export-btn{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);background:none;border:1px solid var(--border-hi);border-radius:7px;padding:6px 12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .14s,border-color .14s,background .14s;}
+ .export-btn:hover{color:var(--text-1);border-color:var(--text-3);background:var(--accent-dim);}
+@@ -690,14 +691,14 @@
+ </style>
+ <!-- SECTION:styles END -->
+ </head>
+-<body>
++<body class="on-login">
+ <div class="toast" id="toast"></div>
+ <!-- SECTION:nav START -->
+ <nav><div class="nav-logo" onclick="navigate('home')" role="button" tabindex="0"><div class="logo-mark"><span>G</span></div><span class="logo-name">GuideFlow</span><span class="logo-divider nav-app-parts">/</span><div class="service-switcher nav-app-parts"><button class="service-btn" aria-expanded="false"><span id="service-label">General Surgery</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button><div class="service-dropdown"><div class="dd-label">Services</div><a class="dd-item service-item dd-active" href="#" data-service="General Surgery"><span class="dd-dot"></span>General Surgery</a><a class="dd-item service-item" href="#" data-service="Medicine"><span class="dd-dot"></span>Medicine</a><a class="dd-item service-item" href="#" data-service="Emergency Medicine"><span class="dd-dot"></span>Emergency Medicine</a><a class="dd-item service-item" href="#" data-service="Urology"><span class="dd-dot"></span>Urology</a><a class="dd-item service-item" href="#" data-service="Cardiology"><span class="dd-dot"></span>Cardiology</a><a class="dd-item service-item" href="#" data-service="Neurology"><span class="dd-dot"></span>Neurology</a><a class="dd-item service-item" href="#" data-service="NICU"><span class="dd-dot"></span>NICU</a><a class="dd-item service-item" href="#" data-service="Pharmacy"><span class="dd-dot"></span>Pharmacy</a><a class="dd-item service-item" href="#" data-service="Palliative Care"><span class="dd-dot"></span>Palliative Care</a></div></div></div><div class="nav-center nav-app-parts"><div class="nav-item" style="display:none;"><button class="nav-btn" id="nav-rotation" onclick="navigate('rotation')" aria-expanded="false">Rotation</button></div><div class="nav-item"><button class="nav-btn" id="nav-guidelines" onclick="navigate('home')" aria-expanded="false">Guidelines <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button><div class="dropdown"><div class="dd-label">Specialties</div><a class="dd-item" href="#" onclick="navigate('home');return false;"><span class="dd-dot"></span>Emergency</a><a class="dd-item" href="#" onclick="navigate('home');return false;"><span class="dd-dot"></span>Surgery</a><a class="dd-item" href="#" onclick="navigate('home');return false;"><span class="dd-dot"></span>Pharmacy</a><a class="dd-item" href="#" onclick="navigate('home');return false;"><span class="dd-dot"></span>Neurology</a><div class="dd-divider"></div><a class="dd-item" href="#" onclick="navigate('home');return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>View All</a></div></div><div class="nav-item"><button class="nav-btn" id="nav-directory" onclick="showToast('On-Call Directory — coming soon')" aria-expanded="false">Directory <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button><div class="dropdown"><div class="dd-label">Contacts</div><a class="dd-item" href="#" onclick="showToast('On-Call Directory — coming soon');return false;"><span class="dd-dot"></span>On-Call Directory</a><a class="dd-item" href="#" onclick="showToast('Service Contacts — coming soon');return false;"><span class="dd-dot"></span>Service Contacts</a></div></div><div class="nav-item"><button class="nav-btn" id="nav-analytics" aria-expanded="false">Analytics <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button><div class="dropdown"><div class="dd-label">Reports</div><a class="dd-item" id="dd-caselogs" href="#" onclick="navigate('caselogs');return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Case Logs</a><a class="dd-item" href="#"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Search Analytics</a><div class="dd-divider"></div>
+ <a class="dd-item" href="#" onclick="navigate('heatmap');return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Autonomy Map</a>
+ <a class="dd-item" href="#" onclick="navigate('fellowship');return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Fellowship</a></div></div><div class="nav-item"><button class="nav-btn" id="nav-admin" onclick="navigate('admin')" aria-expanded="false">Admin <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button><div class="dropdown"><div class="dd-label">Management</div><a class="dd-item" href="#" onclick="navigate('admin');return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Guidelines</a><a class="dd-item" href="#" onclick="navigate('admin');return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users</a><a class="dd-item" href="#" onclick="navigate('admin');return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12"/></svg>Directory</a></div></div></div><div class="nav-right"><div class="nav-search nav-app-parts"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span class="nav-search-text">Search...</span><span class="kbd">⌘K</span></div><button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light theme"><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg></button><button class="btn-login" id="nav-login-btn">Login</button><div class="nav-avatar nav-app-parts" id="nav-avatar">DR</div></div></nav>
+ <!-- SECTION:nav END -->
+-<div class="layout" id="app-layout"><aside class="sidebar">
++<div class="layout" id="app-layout" style="display:none"><aside class="sidebar">
+ <!-- SECTION:sidebar:home START -->
+ <div id="sb-home"><div class="sb-section"><span class="sb-label">Guidelines</span><div class="sb-list" id="sbl-guidelines"><button class="sb-link active" onclick="sbAct(this,'sbl-guidelines')">All Guidelines</button><button class="sb-link" onclick="sbAct(this,'sbl-guidelines')">Emergency</button><button class="sb-link" onclick="sbAct(this,'sbl-guidelines')">Pharmacy</button><button class="sb-link" onclick="sbAct(this,'sbl-guidelines')">Neurology</button><button class="sb-link" onclick="sbAct(this,'sbl-guidelines')">NICU</button><button class="sb-link" onclick="sbAct(this,'sbl-guidelines')">Surgery</button><button class="sb-link" onclick="sbAct(this,'sbl-guidelines')">Endocrinology</button><button class="sb-link" onclick="sbAct(this,'sbl-guidelines')">Palliative</button><button class="sb-link" onclick="sbAct(this,'sbl-guidelines')">Hematology</button></div></div></div>
+ <!-- SECTION:sidebar:home END -->
+@@ -799,7 +800,7 @@
+ <!-- SECTION:sidebar:admin END -->
+ </aside>
+ <!-- SECTION:page:home START -->
+-<div class="page active" id="page-home"><div class="main"><div class="home-header">
++<div class="page" id="page-home"><div class="main"><div class="home-header">
+   <div><span class="home-rotation-label">General Surgery Rotation</span><span class="home-rotation-dates">Jan 6 – Mar 27, 2026</span></div>
+   <div class="search-bar-compact" onclick="openCmd()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span style="flex:1;font-size:13px;color:var(--text-3);">Search...</span><span class="kbd">⌘K</span></div>
+ </div><div class="cards-grid"><a class="card" href="#" onclick="navigate('caselogs');return false;"><div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="card-body"><div class="card-stat">127 cases</div><div class="card-title">Case Logs</div><div class="card-desc" style="font-size:13px;">ACGME category tracking</div></div><svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="card" href="#"><div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 5.36 5.36l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 15.92z"/></svg></div><div class="card-body"><div class="card-stat">3 on-call</div><div class="card-title">On-Call Directory</div><div class="card-desc" style="font-size:13px;">Attendings &amp; service numbers</div></div><svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div><div class="sep-labeled"><span class="sep-label">Most Recent</span><div class="sep-line"></div></div><div class="sec-hd" style="display:none"><span class="sec-label">Most Recent</span><div class="view-toggle"><button class="view-btn active" onclick="setView('list',this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>List</button><button class="view-btn" onclick="setView('grid',this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Grid</button></div></div><div class="list-card" id="list-view">
+@@ -1252,7 +1253,7 @@
+     <div class="panel-header">
+       <div class="panel-title" style="display: flex; align-items: center; gap: 8px;">
+         On-Call Today
+-        <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--ac-green); animation: pulse 2s infinite;"></div>
++        <div class="oncall-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--ac-green);"></div>
+       </div>
+     </div>
+     <div class="panel-body" style="padding: 0;">
+@@ -1886,7 +1887,7 @@
+ <!-- SECTION:footer END -->
+ 
+ <!-- SECTION:page:login START -->
+-<div class="page" id="page-login"><div class="login-page-wrap"><div class="login-wrapper"><div class="hospital-badge"><div class="hospital-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1M9 13h1M9 17h1"/></svg></div><span class="hospital-name-badge">University of Arizona</span></div><div class="login-card"><div class="login-form-inner" id="login-form"><h1 class="login-title">Sign in</h1><p class="login-sub">Enter your university email and we'll send you a magic link — no password needed.</p><div class="login-field"><label class="field-label" for="login-email">Email address</label><input class="login-field-input" id="login-email" type="email" placeholder="netid@arizona.edu" autocomplete="email"/><span class="login-hint">Use the email associated with your university account.</span><span class="login-error" id="login-email-error"></span></div><button class="login-btn" id="login-submit-btn" onclick="handleLoginSubmit()"><span class="login-btn-text">Send magic link</span><div class="login-spinner"></div></button><div class="login-divider"><div class="login-divider-line"></div><span class="login-divider-text">Or</span><div class="login-divider-line"></div></div><div class="login-footer"><p class="login-footer-text">Don't have an account? Contact your <a class="login-footer-link" href="#">program admin</a> to get access.</p></div></div><div class="confirm-view" id="confirm-view"><div class="confirm-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg></div><h2 class="confirm-title">Check your email</h2><p class="confirm-sub">We sent a magic link to</p><p class="confirm-email" id="confirm-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4831273d083b3c25212b20292d243b66273a2f">[email&#160;protected]</a></p><p class="confirm-note">Click the link in the email to sign in. The link expires in 15 minutes.</p><button class="btn-ghost" onclick="backToLoginForm()">Use a different email</button><div class="resend-row"><button class="resend-btn" id="resend-btn" disabled onclick="handleResend()">Resend link</button><span class="resend-timer" id="resend-timer">0:30</span></div></div></div></div></div></div>
++<div class="page active" id="page-login"><div class="login-page-wrap"><div class="login-wrapper"><div class="hospital-badge"><div class="hospital-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1M9 13h1M9 17h1"/></svg></div><span class="hospital-name-badge">University of Arizona</span></div><div class="login-card"><div class="login-form-inner" id="login-form"><h1 class="login-title">Sign in</h1><p class="login-sub">Enter your university email and we'll send you a magic link — no password needed.</p><div class="login-field"><label class="field-label" for="login-email">Email address</label><input class="login-field-input" id="login-email" type="email" placeholder="netid@arizona.edu" autocomplete="email"/><span class="login-hint">Use the email associated with your university account.</span><span class="login-error" id="login-email-error"></span></div><button class="login-btn" id="login-submit-btn" onclick="handleLoginSubmit()"><span class="login-btn-text">Send magic link</span><div class="login-spinner"></div></button><div class="login-divider"><div class="login-divider-line"></div><span class="login-divider-text">Or</span><div class="login-divider-line"></div></div><div class="login-footer"><p class="login-footer-text">Don't have an account? Contact your <a class="login-footer-link" href="#">program admin</a> to get access.</p></div></div><div class="confirm-view" id="confirm-view"><div class="confirm-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg></div><h2 class="confirm-title">Check your email</h2><p class="confirm-sub">We sent a magic link to</p><p class="confirm-email" id="confirm-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4831273d083b3c25212b20292d243b66273a2f">[email&#160;protected]</a></p><p class="confirm-note">Click the link in the email to sign in. The link expires in 15 minutes.</p><button class="btn-ghost" onclick="backToLoginForm()">Use a different email</button><div class="resend-row"><button class="resend-btn" id="resend-btn" disabled onclick="handleResend()">Resend link</button><span class="resend-timer" id="resend-timer">0:30</span></div></div></div></div></div></div>
+ <!-- SECTION:page:login END -->
+ 
+ <!-- SECTION:page:onboarding START -->
+@@ -1901,9 +1902,44 @@
+ let totalCases=127,roleCounts={SC:0,SJ:98,TA:4,FA:25},submittedEmail='',resendTimerInterval=null,resendSeconds=30,isLoggedIn=false;
+ let chartDonut,chartTrend,chartRoles;
+ const acgmeData=[{name:'Abdominal',min:250,logged:34},{name:'Alimentary Tract',min:180,logged:28},{name:'Laparoscopic',min:175,logged:30},{name:'Endoscopy',min:85,logged:22},{name:'Vascular',min:50,logged:8},{name:'Trauma',min:50,logged:9},{name:'Surgical Crit Care',min:40,logged:12},{name:'Breast',min:40,logged:6},{name:'Skin / Soft Tissue',min:25,logged:11},{name:'Head & Neck',min:25,logged:5},{name:'Thoracic',min:20,logged:2},{name:'Pediatric',min:20,logged:4},{name:'Endocrine',min:15,logged:4},{name:'Plastic',min:10,logged:2}];
++// ── ON-DEMAND LIBRARIES ───────────────────────────────────────────────────
++// Keyed by the global each script defines.
++const LIBS={
++  Chart:'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',
++  RSSParser:'https://cdnjs.cloudflare.com/ajax/libs/rss-parser/3.13.0/rss-parser.min.js',
++  Papa:'https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js',
++  dateFns:'https://cdnjs.cloudflare.com/ajax/libs/date-fns/3.6.0/cdn.min.js'
++};
++const libLoads={};
++// Callers share one load; a failed or timed-out load is forgotten so the next call retries.
++function loadLib(name){
++  if(window[name])return Promise.resolve();
++  return libLoads[name]||(libLoads[name]=fetchLib(name).catch(e=>{delete libLoads[name];throw e}));
++}
++// Fetched rather than linked: a hung <script src> can't be cancelled, and it holds up any retry of the same URL.
++async function fetchLib(name){
++  const res=await fetch(LIBS[name],{signal:AbortSignal.timeout(15000)});
++  if(!res.ok)throw new Error(name+': HTTP '+res.status);
++  const src=URL.createObjectURL(await res.blob());
++  await new Promise(done=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=done;document.head.appendChild(s)});
++  URL.revokeObjectURL(src);
++  if(!window[name])throw new Error(name+' failed to load');
++}
++// Chart.js goes first, on its own: the landing page needs it, and sharing a slow link would hold it up.
++async function warmLibs(){
++  await loadLib('Chart').catch(()=>{});
++  ['RSSParser','dateFns','Papa'].forEach(name=>loadLib(name).catch(()=>{}));
++}
++// Draws once Chart.js is in, unless the user has left the page or asked for another draw since.
++let chartRequest=0;
++function drawWhenReady(pageId,draw){
++  const request=++chartRequest,wanted=()=>request===chartRequest&&document.getElementById(pageId).classList.contains('active');
++  loadLib('Chart').then(()=>{if(wanted())draw()},()=>{if(wanted())showToast('Charts unavailable — reopen this page to retry')});
++}
++
+ let rotChartsBuilt=false;
+-function buildRotationCharts(){
+-  if(rotChartsBuilt)return;rotChartsBuilt=true;
++function buildRotationCharts(){if(!rotChartsBuilt)drawWhenReady('page-rotation',drawRotationCharts)}
++function drawRotationCharts(){
+   const isDark=!document.body.classList.contains('light');
+   const gridColor=isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.08)';
+   const textColor=isDark?'#9A9589':'#6B6560';
+@@ -1924,6 +1960,7 @@
+   // Trend line
+   const trendCtx=document.getElementById('chart-rot-trend');
+   if(trendCtx){new Chart(trendCtx,{type:'line',data:{labels:['Week 1','Week 2','Week 3','Week 4','Week 5','Week 6','Week 7','Week 8'],datasets:[{label:'Cases logged',data:[3,5,8,6,10,9,12,14],borderColor:'#E8A87C',backgroundColor:'rgba(232,168,124,0.1)',fill:true,tension:0.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#E8A87C'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{color:gridColor,drawBorder:false},ticks:{color:textColor,font:{size:10}}},y:{grid:{color:gridColor,drawBorder:false},ticks:{color:textColor,font:{size:10}},beginAtZero:true}},plugins:{legend:{display:false}}}});}
++  rotChartsBuilt=true;
+ }
+ function buildACGMEBars(){const c=document.getElementById('acgme-bars');c.innerHTML='';
+ const benchmarks={Abdominal:42,Alimentary:35,Laparoscopic:38,Endoscopy:20,Vascular:12,Trauma:15,'Surgical Crit Care':14,Breast:8,'Skin / Soft Tissue':10,'Head & Neck':6,Thoracic:5,Pediatric:5,Endocrine:4,Plastic:3};
+@@ -1932,7 +1969,8 @@
+ const diff=d.logged-bench;const deltaClass=diff>=0?'ahead':'behind';const deltaText=diff>=0?'+'+diff+' ahead':Math.abs(diff)+' behind';
+ c.innerHTML+=`<div class="cl-acgme-row"><span class="cl-acgme-name">${d.name}</span><div class="cl-acgme-bar-wrap"><div class="cl-acgme-bar-fill ${cls}" style="width:${pct}%"></div></div><span class="cl-acgme-count${met?' met':''}">${d.logged} / ${d.min}</span><span class="cl-acgme-pct">${Math.round(pct)}%</span><span class="cl-acgme-delta ${deltaClass}">${deltaText}</span></div>`})}
+ function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+-function initCharts(){
++function initCharts(){drawWhenReady('page-caselogs',drawCaseCharts)}
++function drawCaseCharts(){
+ if(chartDonut)chartDonut.destroy();if(chartTrend)chartTrend.destroy();if(chartRoles)chartRoles.destroy();
+ const fill=getCSS('--chart-donut-fill'),bg=getCSS('--chart-donut-bg'),barC=getCSS('--chart-bar'),barH=getCSS('--chart-bar-hi'),txt3=getCSS('--text-3'),border=getCSS('--border');
+ const rSC=getCSS('--chart-role-sc'),rSJ=getCSS('--chart-role-sj'),rTA=getCSS('--chart-role-ta'),rFA=getCSS('--chart-role-fa');
+@@ -2123,7 +2161,8 @@
+   document.getElementById('page-home').classList.add('active');
+   document.getElementById('sb-home').style.display='';
+   document.getElementById('nav-guidelines').classList.add('active');
+-  setTimeout(()=>{ loadBTKFeed(); buildDeadlineSection(); }, 100);
++  loadBTKFeed();
++  setTimeout(buildDeadlineSection, 100);
+ }
+ else if(page==='caselogs'){document.getElementById('page-caselogs').classList.add('active');document.getElementById('sb-caselogs').style.display='';document.getElementById('nav-analytics').classList.add('active');document.getElementById('dd-caselogs').classList.add('dd-active');setTimeout(initCharts,80);setTimeout(animateBars,200);chartsNeedRefresh=false}
+ else if(page==='admin'){document.getElementById('page-admin').classList.add('active');document.getElementById('sb-admin').style.display='';document.getElementById('nav-admin').classList.add('active')}
+@@ -2310,24 +2349,53 @@
+   } catch(e) { return ''; }
+ }
+ 
++const BTK_REFRESH_MS = 60 * 60 * 1000; // reuse a loaded feed for this long
++const BTK_PATIENCE_MS = 8000;          // show the fallback list if nothing has arrived by then
++const BTK_GIVE_UP_MS = 45000;          // abort; leaves room for a large feed on slow 3G
++let btkEpisodes = null, btkLoadedAt = 0, btkLoad = null;
++
++// Downloads and parses the feed into btkEpisodes. Calls made while it runs share the same load.
++function refreshBTKFeed() {
++  if (!btkLoad) btkLoad = (async () => {
++    const res = await fetch(BTK_PROXY, { signal: AbortSignal.timeout?.(BTK_GIVE_UP_MS) });
++    if (!res.ok) throw new Error('HTTP ' + res.status);
++    const { contents } = await res.json();
++    const parserOptions = { customFields: { item: [['itunes:duration','duration'],['itunes:summary','summary'],['itunes:image','image']] } };
++    await loadLib('RSSParser');
++    const feed = await new RSSParser(parserOptions).parseString(contents);
++    if (!feed.items.length) throw new Error('feed has no episodes');
++    // The JSON round trip copies the strings; the parser's own ones can keep the whole download in memory.
++    btkEpisodes = JSON.parse(JSON.stringify(feed.items.map(item => ({
++      title: item.title, link: item.link, pubDate: item.pubDate,
++      duration: item.duration || item.itunes?.duration, desc: item.contentSnippet || item.summary
++    }))));
++    btkLoadedAt = Date.now();
++  })().finally(() => { btkLoad = null; });
++  return btkLoad;
++}
++
++// Draws the feed on the home page; anywhere else it only makes sure the feed is loaded, when the browser is idle.
+ async function loadBTKFeed() {
+   const container = document.getElementById('podcast-feed-content');
+   const status = document.getElementById('btk-status');
+   if (!container) return;
+-
+-  const currentService = document.getElementById('service-label')?.textContent || 'General Surgery';
++  if (!document.getElementById('page-home').classList.contains('active')) {
++    const prefetch = () => { if (!btkEpisodes) refreshBTKFeed().catch(() => {}); }; // a home visit retries and reports
++    if (window.requestIdleCallback) requestIdleCallback(prefetch, { timeout: 2000 }); else setTimeout(prefetch, 200);
++    return;
++  }
+ 
+   try {
+-    const res = await fetch(BTK_PROXY);
+-    const data = await res.json();
+-    const parser = new RSSParser({
+-      customFields: { item: [['itunes:duration','duration'],['itunes:summary','summary'],['itunes:image','image']] }
+-    });
+-    const feed = await parser.parseString(data.contents);
++    if (!btkEpisodes) {
++      await Promise.race([refreshBTKFeed(), new Promise((_, fail) => setTimeout(() => fail(new Error('feed is slow')), BTK_PATIENCE_MS))]);
++      return loadBTKFeed();
++    }
++    if (Date.now() - btkLoadedAt > BTK_REFRESH_MS) refreshBTKFeed().then(loadBTKFeed, err => console.warn('BTK RSS refresh failed, keeping episodes:', err));
+ 
+-    const scored = feed.items.map(item => ({
++    const currentService = document.getElementById('service-label')?.textContent || 'General Surgery';
++    const scored = btkEpisodes.map(item => ({
+       ...item,
+-      score: scoreEpisode(item.title, item.contentSnippet || item.summary, currentService)
++      score: scoreEpisode(item.title, item.desc, currentService)
+     })).sort((a,b) => b.score - a.score || new Date(b.pubDate) - new Date(a.pubDate));
+ 
+     const top = scored.slice(0, 5);
+@@ -2376,11 +2444,12 @@
+       </div>
+     `;
+     if (status) status.textContent = 'Showing recent episodes';
++    if (btkLoad) btkLoad.then(loadBTKFeed, () => {}); // slow, not failed: swap in the real episodes when they land
+   }
+ }
+ 
+ // ── PAPAPARSE — ACGME CSV Export ───────────────────────────────────────────
+-function exportCasesCSV() {
++async function exportCasesCSV() {
+   const rows = [];
+   const tableRows = document.querySelectorAll('#cases-tbody tr');
+ 
+@@ -2413,6 +2482,10 @@
+     return;
+   }
+ 
++  if (!window.Papa) showToast('Preparing export…');
++  try { await loadLib('Papa'); }
++  catch(e) { showToast('Export unavailable — please try again'); return; }
++
+   const csv = Papa.unparse(rows, { quotes: true });
+   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+   const url = URL.createObjectURL(blob);
+@@ -2459,6 +2532,7 @@
+ function buildDeadlineSection() {
+   let container = document.getElementById('deadline-section');
+   if (!container) return;
++  if (!window.dateFns) { loadLib('dateFns').then(buildDeadlineSection, () => {}); return; }
+ 
+   const sorted = [...conferenceDeadlines]
+     .map(c => ({ ...c, days: getDaysUntil(c.deadline) }))
+@@ -2644,7 +2718,7 @@
+ </div></div>`;
+ }
+ 
+-document.addEventListener('DOMContentLoaded',function(){buildACGMEBars();buildDeadlines();buildOnboardingPage();navigate(isLoggedIn?'rotation':'login');const lb=document.getElementById('nav-login-btn');lb.textContent=isLoggedIn?'Logout':'Login';document.getElementById('nav-avatar').style.display=isLoggedIn?'':'none';setTimeout(function(){loadBTKFeed();buildDeadlineSection();},200);});
++document.addEventListener('DOMContentLoaded',function(){buildACGMEBars();buildDeadlines();buildOnboardingPage();navigate(isLoggedIn?'rotation':'login');const lb=document.getElementById('nav-login-btn');lb.textContent=isLoggedIn?'Logout':'Login';document.getElementById('nav-avatar').style.display=isLoggedIn?'':'none';setTimeout(function(){loadBTKFeed();buildDeadlineSection();},200);(window.requestIdleCallback||setTimeout)(warmLibs);});
+ function handleAddContact(btn){btn.disabled=true;btn.textContent='Adding...';setTimeout(function(){btn.disabled=false;btn.textContent='Add Contact';showToast('Contact added')},800)}
+ (function(){var si=document.querySelector('.search-input');if(!si)return;si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();var listRows=document.querySelectorAll('#list-view .list-row');var gridCards=document.querySelectorAll('#grid-view .guide-card');var matchCount=0;listRows.forEach(function(r){var name=r.querySelector('.list-name');var show=!q||name.textContent.toLowerCase().includes(q);r.style.display=show?'':'none';if(show)matchCount++});gridCards.forEach(function(c){var title=c.querySelector('.guide-title');var show=!q||title.textContent.toLowerCase().includes(q);c.style.display=show?'':'none'});var lv=document.getElementById('list-view');var gv=document.getElementById('grid-view');var existingEmpty=document.querySelectorAll('.empty-search');existingEmpty.forEach(function(e){e.remove()});if(q&&matchCount===0){var msg=document.createElement('div');msg.className='empty-search';msg.textContent='No guidelines found for "'+si.value.trim()+'"';lv.appendChild(msg.cloneNode(true));gv.appendChild(msg)}})})();
+ // Keyboard support for role="button" elements and sidebar toggles

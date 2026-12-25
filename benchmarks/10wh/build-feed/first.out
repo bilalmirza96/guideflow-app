@@ -1,0 +1,66 @@
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"login","any":5,"final":553,"sync":0,"seen":[[5,"Ep 1: re"],[553,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"login","any":11,"final":11,"sync":7,"seen":[[11,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"idle","any":16,"final":16,"sync":0,"seen":[[16,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"idle","any":17,"final":17,"sync":7,"seen":[[17,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"cold","any":677,"final":677,"sync":0,"seen":[[677,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"cold","any":472,"final":472,"sync":2,"seen":[[472,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"login","any":8199,"final":8199,"sync":1,"seen":[[8199,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"login","any":2850,"final":2850,"sync":1,"seen":[[2850,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"idle","any":17,"final":3956,"sync":1,"seen":[[17,"Ep 1: re"],[3956,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"idle","any":49,"final":49,"sync":34,"seen":[[49,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":100,"mode":"login","any":19,"final":1561,"sync":1,"seen":[[19,"Ep 1: re"],[1561,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":100,"mode":"login","any":22,"final":22,"sync":9,"seen":[[22,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"login","any":11,"final":11,"sync":7,"seen":[[11,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"login","any":4,"final":573,"sync":0,"seen":[[4,"Ep 1: re"],[573,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"idle","any":12,"final":12,"sync":8,"seen":[[12,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"idle","any":18,"final":18,"sync":0,"seen":[[18,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"cold","any":510,"final":510,"sync":2,"seen":[[510,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"cold","any":581,"final":581,"sync":0,"seen":[[581,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"login","any":2834,"final":2834,"sync":0,"seen":[[2834,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"login","any":7743,"final":7743,"sync":1,"seen":[[7743,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"idle","any":53,"final":53,"sync":36,"seen":[[53,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"idle","any":26,"final":4093,"sync":2,"seen":[[26,"Ep 1: re"],[4093,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":100,"mode":"login","any":31,"final":31,"sync":9,"seen":[[31,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":100,"mode":"login","any":26,"final":1606,"sync":1,"seen":[[26,"Ep 1: re"],[1606,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"login","any":12,"final":550,"sync":0,"seen":[[12,"Ep 1: re"],[550,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"login","any":11,"final":11,"sync":7,"seen":[[11,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"idle","any":19,"final":19,"sync":0,"seen":[[19,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"idle","any":15,"final":15,"sync":7,"seen":[[15,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"cold","any":574,"final":574,"sync":0,"seen":[[574,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"cold","any":496,"final":496,"sync":1,"seen":[[496,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"login","any":6955,"final":6955,"sync":1,"seen":[[6955,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"login","any":2794,"final":2794,"sync":0,"seen":[[2794,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"idle","any":30,"final":3412,"sync":1,"seen":[[30,"Ep 1: re"],[3412,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"idle","any":53,"final":53,"sync":36,"seen":[[53,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":100,"mode":"login","any":23,"final":1557,"sync":1,"seen":[[23,"Ep 1: re"],[1557,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":100,"mode":"login","any":26,"final":26,"sync":9,"seen":[[26,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"login","any":15,"final":15,"sync":7,"seen":[[15,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"login","any":5,"final":565,"sync":0,"seen":[[5,"Ep 1: re"],[565,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"idle","any":14,"final":14,"sync":8,"seen":[[14,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"idle","any":20,"final":20,"sync":0,"seen":[[20,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"cold","any":488,"final":488,"sync":2,"seen":[[488,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"cold","any":567,"final":567,"sync":0,"seen":[[567,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"login","any":2798,"final":2798,"sync":1,"seen":[[2798,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"login","any":7185,"final":7185,"sync":1,"seen":[[7185,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"idle","any":57,"final":57,"sync":38,"seen":[[57,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"idle","any":33,"final":3848,"sync":2,"seen":[[33,"Ep 1: re"],[3848,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":100,"mode":"login","any":26,"final":26,"sync":10,"seen":[[26,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":100,"mode":"login","any":28,"final":1573,"sync":2,"seen":[[28,"Ep 1: re"],[1573,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"login","any":11,"final":555,"sync":0,"seen":[[11,"Ep 1: re"],[555,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"login","any":10,"final":10,"sync":7,"seen":[[10,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"idle","any":16,"final":16,"sync":0,"seen":[[16,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"idle","any":14,"final":14,"sync":8,"seen":[[14,"Ep 1: re"]]}
+{"v":"base","net":"fast","cpu":"1","items":700,"mode":"cold","any":561,"final":561,"sync":0,"seen":[[561,"Ep 1: re"]]}
+{"v":"fix","net":"fast","cpu":"1","items":700,"mode":"cold","any":487,"final":487,"sync":1,"seen":[[487,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"login","any":6960,"final":6960,"sync":1,"seen":[[6960,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"login","any":2986,"final":2986,"sync":0,"seen":[[2986,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":700,"mode":"idle","any":25,"final":3662,"sync":2,"seen":[[25,"Ep 1: re"],[3662,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":700,"mode":"idle","any":55,"final":55,"sync":37,"seen":[[55,"Ep 1: re"]]}
+{"v":"base","net":"4g","cpu":"4","items":100,"mode":"login","any":24,"final":1601,"sync":1,"seen":[[24,"Ep 1: re"],[1601,"Ep 1: re"]]}
+{"v":"fix","net":"4g","cpu":"4","items":100,"mode":"login","any":25,"final":25,"sync":8,"seen":[[25,"Ep 1: re"]]}
+{"v":"base","net":"slow3g","cpu":"4","items":700,"mode":"login","any":null,"final":null,"sync":1,"seen":[]}
+{"v":"fix","net":"slow3g","cpu":"4","items":700,"mode":"login","any":8017,"final":15267,"sync":1,"seen":[[8017,"FALLBACK"],[15267,"Ep 1: re"]]}
+{"v":"fix","net":"slow3g","cpu":"4","items":700,"mode":"login","any":8010,"final":15477,"sync":1,"seen":[[8010,"FALLBACK"],[15477,"Ep 1: re"]]}
+{"v":"base","net":"slow3g","cpu":"4","items":700,"mode":"login","any":null,"final":null,"sync":1,"seen":[]}
+{"v":"base","net":"slow3g","cpu":"4","items":700,"mode":"login","any":null,"final":null,"sync":1,"seen":[]}
+{"v":"fix","net":"slow3g","cpu":"4","items":700,"mode":"login","any":8014,"final":15208,"sync":1,"seen":[[8014,"FALLBACK"],[15208,"Ep 1: re"]]}

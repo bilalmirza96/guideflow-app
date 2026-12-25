@@ -1,0 +1,11 @@
+--- a
++++ b
+@@ -2660,7 +2660,7 @@
+ var navSearch=document.querySelector('.nav-search');if(navSearch)navSearch.addEventListener('click',function(){openCmd()});
+ 
+ // ===== Progress bar entrance animation =====
+-function animateBars(){document.querySelectorAll('.cl-metric-fill,.cl-acgme-bar-fill,.metric-fill').forEach(function(el){var target=el.style.width;el.style.width='0%';requestAnimationFrame(function(){setTimeout(function(){el.style.width=target},100)})})}
++function animateBars(){document.querySelectorAll('.cl-metric-fill,.cl-acgme-bar-fill,.metric-fill').forEach(function(el){var target=el.dataset.w||el.style.width;el.dataset.w=target;el.style.width='0%';requestAnimationFrame(function(){setTimeout(function(){el.style.width=target;delete el.dataset.w},100)})})}
+ 
+ // ===== Form progressive disclosure =====
+ function toggleFormExpand(){

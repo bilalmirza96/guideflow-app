@@ -1,0 +1,3 @@
+dsf1 base {} total ms/s med 210 [205-225] gpu-proc 170 renderer 40
+dsf1 steps8 {} total ms/s med 45 [40-50] gpu-proc 25 renderer 20
+dsf1 finite {} total ms/s med 0 [0-5] gpu-proc 0 renderer 0

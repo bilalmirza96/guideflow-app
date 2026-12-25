@@ -1,0 +1,22 @@
+--- a
++++ b
+@@ -655,6 +655,10 @@
+ .podcast-ep-meta{font-size:12px;color:var(--text-3);}
+ .podcast-ep-duration{font-size:12px;color:var(--text-3);flex-shrink:0;font-variant-numeric:tabular-nums;}
+ 
++/* ON-CALL DOT: finite, so the page stops producing frames once it settles */
++.oncall-dot{animation:pulse 2s 3;}
++@media (prefers-reduced-motion:reduce){.oncall-dot{animation:none;}}
++
+ /* CSV EXPORT BUTTON */
+ .export-btn{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);background:none;border:1px solid var(--border-hi);border-radius:7px;padding:6px 12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .14s,border-color .14s,background .14s;}
+ .export-btn:hover{color:var(--text-1);border-color:var(--text-3);background:var(--accent-dim);}
+@@ -1252,7 +1256,7 @@
+     <div class="panel-header">
+       <div class="panel-title" style="display: flex; align-items: center; gap: 8px;">
+         On-Call Today
+-        <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--ac-green); animation: pulse 2s infinite;"></div>
++        <div class="oncall-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--ac-green);"></div>
+       </div>
+     </div>
+     <div class="panel-body" style="padding: 0;">

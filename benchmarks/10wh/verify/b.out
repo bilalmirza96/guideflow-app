@@ -1,0 +1,64 @@
+ok   ok: only login was ever shown
+ok   ok: each library warmed exactly once
+ok   ok: all charts drawn
+ok   ok: no page errors
+ok   slow: each rotation chart built once, on screen, and nothing else
+ok   slow: no page errors
+ok   slow: nothing drawn on a page the user left
+ok   slow: charts drawn on return
+ok   refuse: login is usable
+ok   refuse: home opens
+ok   refuse: caselogs opens
+ok   refuse: admin opens
+ok   refuse: fellowship opens
+ok   refuse: heatmap opens
+ok   refuse: login opens
+ok   refuse: onboarding opens
+ok   refuse: rotation opens
+ok   refuse: rotation charts not marked built
+ok   refuse: podcast shows fallback
+ok   refuse: CSV export explains itself
+ok   refuse: no page errors
+ok   refuse: rotation charts recover
+ok   refuse: rotation charts marked built
+ok   refuse: deadlines recover
+ok   refuse: podcast recovers
+ok   refuse: CSV export recovers
+ok   rubbish: login is usable
+ok   rubbish: home opens
+ok   rubbish: caselogs opens
+ok   rubbish: admin opens
+ok   rubbish: fellowship opens
+ok   rubbish: heatmap opens
+ok   rubbish: login opens
+ok   rubbish: onboarding opens
+ok   rubbish: rotation opens
+ok   rubbish: rotation charts not marked built
+ok   rubbish: podcast shows fallback
+ok   rubbish: CSV export explains itself
+ok   rubbish: no page errors
+ok   rubbish: rotation charts recover
+ok   rubbish: rotation charts marked built
+ok   rubbish: deadlines recover
+ok   rubbish: podcast recovers
+ok   rubbish: CSV export recovers
+ok   hang: login is usable
+ok   hang: home opens
+ok   hang: caselogs opens
+ok   hang: admin opens
+ok   hang: fellowship opens
+ok   hang: heatmap opens
+ok   hang: login opens
+ok   hang: onboarding opens
+ok   hang: rotation opens
+ok   hang: rotation charts not marked built
+ok   hang: podcast shows fallback
+ok   hang: CSV export explains itself
+ok   hang: no page errors
+ok   hang: rotation charts recover
+ok   hang: rotation charts marked built
+ok   hang: deadlines recover
+ok   hang: podcast recovers
+ok   hang: CSV export recovers
+
+All checks passed

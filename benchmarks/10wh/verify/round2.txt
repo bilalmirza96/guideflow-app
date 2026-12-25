@@ -1,0 +1,27 @@
+merged on-demand-libs.js exit 1
+FAIL refuse: podcast recovers
+FAIL rubbish: podcast recovers
+FAIL hang: podcast recovers
+
+3 check(s) failed
+merged idle-pulse.test.js exit 0
+all passed
+merged podcast-feed.test.js exit 0
+all passed
+feed alone exit 0
+{"v":"base","net":"fast","cpu":"1","items":700,"hits":8,"kb":6419,"gz":802,"tbt":844,"max":307,"ok":"Via Behind the Knife","errs":0}
+{"v":"fix","net":"fast","cpu":"1","items":700,"hits":1,"kb":802,"gz":802,"tbt":82,"max":132,"ok":"Via Behind the Knife","errs":0}
+{"v":"fix","net":"fast","cpu":"1","items":700,"hits":1,"kb":802,"gz":802,"tbt":86,"max":136,"ok":"Via Behind the Knife","errs":0}
+{"v":"base","net":"fast","cpu":"1","items":700,"hits":8,"kb":6419,"gz":802,"tbt":621,"max":148,"ok":"Via Behind the Knife","errs":0}
+{"v":"base","net":"fast","cpu":"1","items":700,"hits":8,"kb":6419,"gz":802,"tbt":783,"max":226,"ok":"Via Behind the Knife","errs":0}
+{"v":"fix","net":"fast","cpu":"1","items":700,"hits":1,"kb":802,"gz":802,"tbt":105,"max":155,"ok":"Via Behind the Knife","errs":0}
+{"v":"fix","net":"fast","cpu":"1","items":700,"hits":1,"kb":802,"gz":802,"tbt":91,"max":141,"ok":"Via Behind the Knife","errs":0}
+{"v":"base","net":"fast","cpu":"1","items":700,"hits":8,"kb":6419,"gz":802,"tbt":694,"max":177,"ok":"Via Behind the Knife","errs":0}
+{"v":"base","net":"fast","cpu":"1","items":700,"hits":8,"kb":6419,"gz":802,"tbt":720,"max":164,"ok":"Via Behind the Knife","errs":0}
+{"v":"fix","net":"fast","cpu":"1","items":700,"hits":1,"kb":802,"gz":802,"tbt":82,"max":132,"ok":"Via Behind the Knife","errs":0}
+{"v":"base","net":"fast","cpu":"1","items":100,"hits":8,"kb":960,"gz":120,"tbt":0,"max":0,"ok":"Via Behind the Knife","errs":0}
+{"v":"fix","net":"fast","cpu":"1","items":100,"hits":1,"kb":120,"gz":120,"tbt":0,"max":0,"ok":"Via Behind the Knife","errs":0}
+{"v":"fix","net":"fast","cpu":"1","items":100,"hits":1,"kb":120,"gz":120,"tbt":0,"max":0,"ok":"Via Behind the Knife","errs":0}
+{"v":"base","net":"fast","cpu":"1","items":100,"hits":8,"kb":960,"gz":120,"tbt":0,"max":0,"ok":"Via Behind the Knife","errs":0}
+{"v":"base","net":"fast","cpu":"1","items":100,"hits":8,"kb":960,"gz":120,"tbt":0,"max":0,"ok":"Via Behind the Knife","errs":0}
+{"v":"fix","net":"fast","cpu":"1","items":100,"hits":1,"kb":120,"gz":120,"tbt":0,"max":0,"ok":"Via Behind the Knife","errs":0}

@@ -1,0 +1,5 @@
+ok fast cpu1 FCP 116 DCL 28
+ok 4g cpu4 FCP 280 DCL 507
+ok slow3g cpu4 FCP 676 DCL 1460
+refuse 4g cpu4 FCP 280 DCL 489
+hang 4g cpu4 FCP 276 DCL 502

@@ -1,0 +1,8 @@
+const {chromium}=require('playwright'),S=require('../harness/server');(async()=>{const s=await S.start(require('path').resolve('../verify/merged/prototype'));const b=await chromium.launch({args:s.args}),p=await b.newPage({viewport:{width:1280,height:800}});await p.goto(s.url);await p.waitForTimeout(2500);
+for(const g of ['caselogs','rotation','home']){await p.evaluate(`isLoggedIn=true;navigate('${g}')`);await p.waitForTimeout(1800);await p.screenshot({path:g+'.png'});
+console.log(g,await p.evaluate(()=>[innerHeight,document.documentElement.scrollHeight,...[...document.querySelectorAll('.page.active canvas,.page.active .cl-acgme-row:first-child,.page.active .cl-metric,.page.active #podcast-feed-content,.page.active #deadline-section,.page.active #f-proc,.page.active .oncall-dot')].map(e=>(e.id||e.className)+'@'+Math.round(e.getBoundingClientRect().top))]))}
+// stuck bars: second visit click within the 0% window
+for(const gap of [100,150,200,250,350]){let bad=0;for(let i=0;i<5;i++){await p.evaluate("navigate('admin');buildACGMEBars();document.querySelector('#m-pgy3-bar').style.width='30%'");await p.waitForTimeout(500);
+ await p.evaluate(g=>{const a=document.querySelector('nav .dropdown [onclick*="caselogs"]');a.click();return new Promise(r=>setTimeout(()=>{a.click();r()},g))},gap);await p.waitForTimeout(1600);
+ const z=await p.evaluate(()=>[...document.querySelectorAll('.cl-acgme-bar-fill,.cl-metric-fill')].filter(e=>e.style.width==='0%').length);if(z)bad=Math.max(bad,z)}console.log('double click gap',gap,'bars stuck at 0:',bad)}
+await p.screenshot({path:'stuck.png'});await b.close();s.stop();process.exit()})()

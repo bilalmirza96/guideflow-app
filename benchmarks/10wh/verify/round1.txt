@@ -1,0 +1,31 @@
+base 150
+fix 0
+base 150
+fix 3
+base 144
+fix 0
+base 133
+fix 0
+base 130
+fix 0
+BASE
+ok fast cpu1 FCP 132 DCL 85
+ok 4g cpu4 FCP 1300 DCL 1395
+ok slow3g cpu4 FCP 4628 DCL 4720
+refuse 4g cpu4 FCP 284 DCL 533
+hang 4g cpu4 FCP NEVER (20s) DCL NEVER (20s)
+FIX
+ok fast cpu1 FCP 116 DCL 28
+ok 4g cpu4 FCP 280 DCL 507
+ok slow3g cpu4 FCP 676 DCL 1460
+refuse 4g cpu4 FCP 280 DCL 489
+hang 4g cpu4 FCP 276 DCL 502
+ok   hang: no page errors
+ok   hang: rotation charts recover
+ok   hang: rotation charts marked built
+ok   hang: deadlines recover
+ok   hang: podcast recovers
+ok   hang: CSV export recovers
+
+All checks passed
+test 0

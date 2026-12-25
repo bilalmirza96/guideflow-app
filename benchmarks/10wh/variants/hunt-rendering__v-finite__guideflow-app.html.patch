@@ -1,0 +1,11 @@
+--- a
++++ b
+@@ -689,7 +689,7 @@
+ 
+ </style>
+ <!-- SECTION:styles END -->
+-</head>
++<style>div[style*="pulse 2s"]{animation-iteration-count:2!important}</style></head>
+ <body>
+ <div class="toast" id="toast"></div>
+ <!-- SECTION:nav START -->

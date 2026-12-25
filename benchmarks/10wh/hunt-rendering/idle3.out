@@ -1,0 +1,5 @@
+dsf3 base {} total ms/s med 180 [175-185] gpu-proc 85 renderer 95
+dsf3 nopulse {} total ms/s med 0 [0-15] gpu-proc 0 renderer 0
+dsf3 finite {} total ms/s med 0 [0-20] gpu-proc 0 renderer 0
+dsf3 nograin {} total ms/s med 130 [120-135] gpu-proc 55 renderer 75
+dsf3 noblur {} total ms/s med 170 [165-175] gpu-proc 75 renderer 95

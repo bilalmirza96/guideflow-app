@@ -1,0 +1,61 @@
+--- a
++++ b
+@@ -1940,6 +1940,7 @@
+ let rotChartsBuilt=false;
+ function buildRotationCharts(){if(!rotChartsBuilt)drawWhenReady('page-rotation',drawRotationCharts)}
+ function drawRotationCharts(){
++Chart.defaults.animation=false;
+   const isDark=!document.body.classList.contains('light');
+   const gridColor=isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.08)';
+   const textColor=isDark?'#9A9589':'#6B6560';
+@@ -1948,7 +1949,7 @@
+   function makeDoughnut(id,done,total,color){
+     const ctx=document.getElementById(id);
+     if(!ctx)return;
+-    new Chart(ctx,{type:'doughnut',data:{datasets:[{data:[done,total-done],backgroundColor:[color,bgTrack],borderWidth:0,borderRadius:6}]},options:{cutout:'72%',responsive:false,plugins:{legend:{display:false},tooltip:{enabled:false}},animation:{animateRotate:true,duration:900,easing:'easeOutQuart'}}});
++    new Chart(ctx,{type:'doughnut',data:{datasets:[{data:[done,total-done],backgroundColor:[color,bgTrack],borderWidth:0,borderRadius:6}]},options:{cutout:'72%',responsive:false,plugins:{legend:{display:false},tooltip:{enabled:false}}}});
+   }
+   makeDoughnut('chart-abdominal',34,250,'#E8A87C');
+   makeDoughnut('chart-alimentary',28,180,'#85B8CB');
+@@ -1971,10 +1972,11 @@
+ function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+ function initCharts(){drawWhenReady('page-caselogs',drawCaseCharts)}
+ function drawCaseCharts(){
++Chart.defaults.animation=false;
+ if(chartDonut)chartDonut.destroy();if(chartTrend)chartTrend.destroy();if(chartRoles)chartRoles.destroy();
+ const fill=getCSS('--chart-donut-fill'),bg=getCSS('--chart-donut-bg'),barC=getCSS('--chart-bar'),barH=getCSS('--chart-bar-hi'),txt3=getCSS('--text-3'),border=getCSS('--border');
+ const rSC=getCSS('--chart-role-sc'),rSJ=getCSS('--chart-role-sj'),rTA=getCSS('--chart-role-ta'),rFA=getCSS('--chart-role-fa');
+-chartDonut=new Chart(document.getElementById('chart-donut'),{type:'doughnut',data:{datasets:[{data:[totalCases,850-totalCases],backgroundColor:[fill,bg],borderWidth:0,borderRadius:4}]},options:{cutout:'78%',responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{enabled:false}},animation:{animateRotate:true,duration:900}}});
++chartDonut=new Chart(document.getElementById('chart-donut'),{type:'doughnut',data:{datasets:[{data:[totalCases,850-totalCases],backgroundColor:[fill,bg],borderWidth:0,borderRadius:4}]},options:{cutout:'78%',responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{enabled:false}}}});
+ const months=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],vals=[6,8,10,9,12,11,14,10,8,12,13,14];
+ chartTrend=new Chart(document.getElementById('chart-trend'),{type:'bar',data:{labels:months,datasets:[{data:vals,backgroundColor:barC,hoverBackgroundColor:barH,borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:getCSS('--bg-raised'),titleColor:getCSS('--text-1'),bodyColor:getCSS('--text-2'),borderColor:border,borderWidth:1,padding:10,cornerRadius:8,displayColors:false,callbacks:{label:ctx=>ctx.raw+' cases'}}},scales:{x:{grid:{display:false},ticks:{color:txt3,font:{family:'DM Sans',size:11}},border:{display:false}},y:{grid:{color:border,lineWidth:0.5},ticks:{color:txt3,font:{family:'DM Sans',size:11},stepSize:5},border:{display:false},beginAtZero:true}}}});
+ chartRoles=new Chart(document.getElementById('chart-roles'),{type:'doughnut',data:{labels:['SJ','FA','TA','SC'],datasets:[{data:[roleCounts.SJ,roleCounts.FA,roleCounts.TA,roleCounts.SC],backgroundColor:[rSJ,rFA,rTA,rSC],borderWidth:0,borderRadius:3}]},options:{cutout:'65%',responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{backgroundColor:getCSS('--bg-raised'),titleColor:getCSS('--text-1'),bodyColor:getCSS('--text-2'),borderColor:border,borderWidth:1,padding:8,cornerRadius:8,displayColors:true,boxWidth:8,boxHeight:8}}}});
+@@ -2162,16 +2164,16 @@
+   document.getElementById('sb-home').style.display='';
+   document.getElementById('nav-guidelines').classList.add('active');
+   loadBTKFeed();
+-  setTimeout(buildDeadlineSection, 100);
++  buildDeadlineSection();
+ }
+-else if(page==='caselogs'){document.getElementById('page-caselogs').classList.add('active');document.getElementById('sb-caselogs').style.display='';document.getElementById('nav-analytics').classList.add('active');document.getElementById('dd-caselogs').classList.add('dd-active');setTimeout(initCharts,80);setTimeout(animateBars,200);chartsNeedRefresh=false}
++else if(page==='caselogs'){document.getElementById('page-caselogs').classList.add('active');document.getElementById('sb-caselogs').style.display='';document.getElementById('nav-analytics').classList.add('active');document.getElementById('dd-caselogs').classList.add('dd-active');initCharts();chartsNeedRefresh=false}
+ else if(page==='admin'){document.getElementById('page-admin').classList.add('active');document.getElementById('sb-admin').style.display='';document.getElementById('nav-admin').classList.add('active')}
+ 
+ else if(page==='rotation'){
+   document.getElementById('page-rotation').classList.add('active');
+   document.getElementById('sb-rotation').style.display='';
+   document.getElementById('nav-rotation').classList.add('active');
+-  setTimeout(()=>{ loadBTKFeed(); buildDeadlineSection(); buildRotationCharts(); }, 100);
++  loadBTKFeed(); buildDeadlineSection(); buildRotationCharts();
+ }
+ else if(page==='fellowship'){document.getElementById('page-fellowship').classList.add('active');document.getElementById('sb-fellowship').style.display='';document.getElementById('nav-analytics').classList.add('active')}
+ else if(page==='heatmap'){document.getElementById('page-heatmap').classList.add('active');document.getElementById('sb-heatmap').style.display='';document.getElementById('nav-analytics').classList.add('active')}
+@@ -2199,7 +2201,7 @@
+ function setView(t,b){document.querySelectorAll('.view-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('list-view').style.display=t==='list'?'':'none';document.getElementById('grid-view').style.display=t==='grid'?'grid':'none'}
+ function toggleSB(id,btn){document.getElementById(id).classList.toggle('closed');btn.querySelector('.sb-chev').classList.toggle('open')}
+ function sbAct(el,id){document.getElementById(id).querySelectorAll('.sb-link').forEach(i=>i.classList.remove('active'));el.classList.add('active')}
+-function toggleTheme(){document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';if(document.getElementById('page-caselogs').classList.contains('active'))setTimeout(initCharts,80);else chartsNeedRefresh=true;buildACGMEBars()}
++function toggleTheme(){document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';if(document.getElementById('page-caselogs').classList.contains('active'))initCharts();else chartsNeedRefresh=true;buildACGMEBars()}
+ function switchAdminTab(tab){document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));document.getElementById('admin-'+tab).classList.add('active');document.querySelectorAll('.admin-tab').forEach(t=>{if(t.textContent.toLowerCase()===tab)t.classList.add('active')});const sbLinks=document.querySelectorAll('#sbl-admin-nav .sb-link');sbLinks.forEach(l=>{l.classList.remove('active');if(l.textContent.trim().toLowerCase()===tab.toLowerCase())l.classList.add('active')})}
+ function handleFileSelect(input){if(input.files.length){const f=input.files[0];if(f.size>25*1024*1024){showToast('File too large — 25 MB limit');input.value='';return}document.getElementById('admin-title').value=f.name.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ');showToast('File selected: '+f.name)}}
+ function handleGuidelineUpload(){

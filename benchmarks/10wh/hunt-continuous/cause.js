@@ -1,0 +1,5 @@
+// node cause.js tree cpu what n variants page
+const L=require('./lib'),V=require('./variants');const[,,tree,cpu,what,n,vs,pg='rotation']=process.argv;(async()=>{for(const v of vs.split(',')){const ph=/phone/.test(what);const o=await L.open(tree,{cpu:+cpu,...(ph?{dsf:3,w:390,h:844,mobile:true}:{dsf:/2x/.test(what)?2:1}),edit:V[v],tag:v});await L.go(o,pg,2500);const R={};
+const mv={phone:async()=>{await o.size(844,390)},'desk-both':async i=>o.size(1440-i*24,900-i*8),'desk-w':async i=>o.size(1440-i*24,900),'desk-h':async i=>o.size(1440,900-i*8)}[what.replace('2x','')];const k=ph?1:12;
+for(let i=0;i<+n;i++){const r=await L.act(o,async()=>{for(let j=1;j<=k;j++){await mv(j);await o.p.waitForTimeout(33)}},k,800);for(const q in r)(R[q]=R[q]||[]).push(r[q]);await o.size(o.w,o.h);await o.p.waitForTimeout(700)}
+console.log(`${tree} c${cpu} ${what} ${pg} ${v}`.padEnd(40),['raster','rmax','max','per','layout','js','flat','frames','drop'].map(q=>`${q} ${L.med(R[q]).toFixed(1)}[${Math.min(...R[q]).toFixed(0)}-${Math.max(...R[q]).toFixed(0)}]`).join(' '));await o.close()}process.exit()})()

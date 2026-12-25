@@ -1,0 +1,83 @@
+=== node ops.js cap 4 5 850 nav (caselogs|home|admin)|submitCase$|adminUpload|view
+nav caselogs                     850: 121 [107-159] js8.4 lay21 sty67 n4
+nav home                         850: 296 [248-427] js8.2 lay99 sty88 n1
+nav admin                        850: 516 [459-551] js6.6 lay187 sty81 n1
+submitCase                       850: 35 [34-46] js10.7 lay6 sty2 n1
+view->grid                       850: 680 [555-933] js7.0 lay184 sty142 n1
+adminUpload                      850: 347 [250-384] js6.2 lay9 sty3 n1
+rc=0
+=== node ops.js css 4 5 850 nav (caselogs|home|admin)|submitCase$|adminUpload|view
+nav caselogs                     850: 274 [245-319] js7.4 lay111 sty57 n3
+nav home                         850: 108 [99-125] js8.4 lay23 sty33 n5
+nav admin                        850: 109 [92-117] js6.8 lay17 sty21 n2
+submitCase                       850: 108 [102-147] js10.0 lay19 sty3 n1
+view->grid                       850: 103 [94-113] js4.5 lay25 sty24 n2
+adminUpload                      850: 46 [42-54] js3.3 lay10 sty3 n3
+rc=0
+=== node ops.js base 4 3 5000 nav (caselogs|home|admin)|submitCase$|adminUpload|view
+nav caselogs                     5000: 1438 [1403-2205] js35.7 lay578 sty387 n3
+nav home                         5000: 1155 [1025-1273] js36.4 lay369 sty320 n3
+nav admin                        5000: 3141 [2837-3317] js39.4 lay1422 sty378 n1
+submitCase                       5000: 512 [498-538] js11.8 lay101 sty6 n1
+view->grid                       5000: 3341 [3263-3713] js26.2 lay1006 sty629 n1
+adminUpload                      5000: 1335 [1311-1554] js4.0 lay40 sty6 n1
+rc=0
+=== node ops.js cap 4 3 5000 nav (caselogs|home|admin)|submitCase$|adminUpload|view
+nav caselogs                     5000: 320 [302-405] js37.6 lay16 sty185 n3
+nav home                         5000: 1138 [998-1670] js35.4 lay395 sty340 n3
+nav admin                        5000: 2587 [2562-2678] js35.5 lay1057 sty359 n1
+submitCase                       5000: 31 [29-37] js9.3 lay4 sty2 n1
+view->grid                       5000: 3171 [3168-3937] js22.7 lay982 sty652 n1
+adminUpload                      5000: 1274 [1250-1319] js3.4 lay42 sty5 n1
+rc=0
+=== node ops.js css 4 3 5000 nav (caselogs|home|admin)|submitCase$|adminUpload|view
+nav caselogs                     5000: 1295 [1281-1615] js28.1 lay577 sty263 n3
+nav home                         5000: 516 [502-555] js36.2 lay50 sty127 n2
+nav admin                        5000: 463 [444-563] js36.5 lay57 sty71 n2
+submitCase                       5000: 538 [514-803] js13.6 lay109 sty5 n1
+view->grid                       5000: 750 [687-800] js25.2 lay186 sty133 n2
+adminUpload                      5000: 273 [266-281] js3.0 lay48 sty11 n3
+rc=0
+=== node ops.js base 4 5 850 submitCaseW|closeEpa|submitBed|export|theme on c
+submitCaseWithEpa                850: 114 [112-126] js12.2 lay22 sty3 n1
+closeEpa(send)                   850: 13 [9-22] js1.0 lay1 sty2 n1
+submitBedside                    850: 72 [72-210] js3.8 lay21 sty2 n1
+exportCSV                        850: 30 [26-36] js19.6 lay1 sty1 n1
+theme on caselogs                850: 203 [202-382] js5.2 lay23 sty78 n1
+rc=0
+=== node ops.js cap 4 5 850 submitCaseW|closeEpa|submitBed|export|theme on c
+submitCaseWithEpa                850: 38 [37-45] js11.7 lay7 sty3 n1
+closeEpa(send)                   850: 13 [10-16] js0.7 lay1 sty2 n1
+submitBedside                    850: 26 [21-30] js4.9 lay3 sty2 n1
+exportCSV                        850: 27 [24-33] js16.7 lay1 sty2 n1
+theme on caselogs                850: 63 [51-95] js4.6 lay4 sty30 n1
+rc=0
+=== node after.js base 4 3 5,850
+base n=5 nav caselogs   worstframe 73ms longtasks 57ms frames 86 layout 49ms busy 627ms
+base n=5 nav home       worstframe 27ms longtasks 0ms frames 97 layout 12ms busy 185ms
+base n=5 submitCase     worstframe 25ms longtasks 0ms frames 97 layout 41ms busy 404ms
+base n=850 nav caselogs   worstframe 212ms longtasks 317ms frames 77 layout 150ms busy 947ms
+base n=850 nav home       worstframe 156ms longtasks 190ms frames 87 layout 73ms busy 413ms
+base n=850 submitCase     worstframe 58ms longtasks 94ms frames 93 layout 52ms busy 628ms
+rc=0
+=== node after.js cap 4 3 5,850
+cap n=5 nav caselogs   worstframe 57ms longtasks 50ms frames 92 layout 52ms busy 600ms
+cap n=5 nav home       worstframe 23ms longtasks 0ms frames 98 layout 9ms busy 155ms
+cap n=5 submitCase     worstframe 21ms longtasks 0ms frames 97 layout 36ms busy 371ms
+cap n=850 nav caselogs   worstframe 71ms longtasks 206ms frames 83 layout 68ms busy 955ms
+cap n=850 nav home       worstframe 161ms longtasks 194ms frames 85 layout 70ms busy 394ms
+cap n=850 submitCase     worstframe 21ms longtasks 0ms frames 96 layout 29ms busy 390ms
+rc=0
+=== node ops.js base 1 3 20000 nav admin|submitCase$|export
+nav admin                        20000: 2183 [1923-2541] js25.6 lay916 sty307 n1
+submitCase                       20000: 436 [433-445] js2.4 lay93 sty4 n1
+exportCSV                        20000: 107 [97-167] js98.7 lay0 sty0 n1
+rc=0
+=== node ops.js base 4 5 5 rotation|fellow|heatmap|ACGME|onb
+nav fellowship (from caselogs)   5: 24 [17-31] js1.9 lay6 sty7 n1
+nav rotation                     5: 37 [31-42] js1.3 lay7 sty8 n1
+nav heatmap                      5: 21 [18-37] js1.2 lay4 sty5 n1
+buildACGMEBars                   5: 17 [14-26] js4.9 lay2 sty1 n1
+onbNext                          5: 9 [8-20] js0.6 lay2 sty2 n1
+rc=0
+ALLDONE

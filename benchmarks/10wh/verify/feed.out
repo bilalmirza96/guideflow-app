@@ -1,0 +1,50 @@
+ok   feed is prefetched before home is opened
+ok   nothing is drawn into the hidden home page
+ok   prefetched episodes are there as home opens
+ok   top episode matches the service
+ok   one download for the session
+ok   one parse for the session
+ok   re-ranked for a new service
+ok   re-ranking needs no download
+ok   no page errors
+ok   service changed mid-download: newest ranking wins
+ok   overlapping calls share one download
+ok   episodes shown before refresh
+ok   no refresh for a hidden home page
+ok   stale feed is refreshed on the next home visit
+ok   failed refresh keeps real episodes
+ok   later refresh shows new episodes
+ok   dropped connection: fallback shown
+ok   dropped connection: next visit recovers
+ok   dropped connection: no page errors
+ok   dropped mid-body: fallback shown
+ok   dropped mid-body: next visit recovers
+ok   dropped mid-body: no page errors
+ok   HTTP 500: fallback shown
+ok   HTTP 500: next visit recovers
+ok   HTTP 500: no page errors
+ok   HTTP 500 with a feed-like body: fallback shown
+ok   HTTP 500 with a feed-like body: next visit recovers
+ok   HTTP 500 with a feed-like body: no page errors
+ok   not JSON: fallback shown
+ok   not JSON: next visit recovers
+ok   not JSON: no page errors
+ok   null contents: fallback shown
+ok   null contents: next visit recovers
+ok   null contents: no page errors
+ok   contents not RSS: fallback shown
+ok   contents not RSS: next visit recovers
+ok   contents not RSS: no page errors
+ok   feed with no episodes: fallback shown
+ok   feed with no episodes: next visit recovers
+ok   feed with no episodes: no page errors
+ok   no answer: fallback within 10s
+ok   no answer: request is given up
+ok   no answer: next visit recovers
+ok   stalled mid-body: fallback within 10s
+ok   stalled mid-body: request is given up
+ok   stalled mid-body: next visit recovers
+ok   slow proxy: fallback first
+ok   slow proxy: real episodes when they arrive
+ok   slow proxy: no page errors
+all passed

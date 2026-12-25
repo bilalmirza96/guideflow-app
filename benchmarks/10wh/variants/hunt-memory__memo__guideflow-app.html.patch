@@ -1,0 +1,20 @@
+--- a
++++ b
+@@ -2318,6 +2318,7 @@
+   const currentService = document.getElementById('service-label')?.textContent || 'General Surgery';
+ 
+   try {
++    if(!window.__btkItems||Date.now()-window.__btkItems.t>36e5){const p=(async()=>{
+     const res = await fetch(BTK_PROXY);
+     const data = await res.json();
+     const parser = new RSSParser({
+@@ -2325,6 +2326,9 @@
+     });
+     const feed = await parser.parseString(data.contents);
+ 
++    return JSON.parse(JSON.stringify(feed.items.map(x=>({title:x.title,link:x.link,pubDate:x.pubDate,duration:x.duration,itunes:x.itunes&&{duration:x.itunes.duration},summary:x.contentSnippet||x.summary}))));})();
++    window.__btkItems={t:Date.now(),p};p.catch(()=>{window.__btkItems=null});}
++    const feed={items:await window.__btkItems.p};
+     const scored = feed.items.map(item => ({
+       ...item,
+       score: scoreEpisode(item.title, item.contentSnippet || item.summary, currentService)

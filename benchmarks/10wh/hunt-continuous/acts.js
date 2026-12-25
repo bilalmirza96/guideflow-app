@@ -1,0 +1,43 @@
+// all interactions: [page, name, form, nEvents, fn(o), wait]
+const sl=(o,ms)=>o.p.waitForTimeout(ms);
+const ev=(o,f,a)=>o.p.evaluate(f,a);
+const type=(sel,txt)=>async o=>{await o.p.fill(sel,'');await o.p.focus(sel);await o.p.keyboard.type(txt,{delay:70})};
+const hover=(sel,n=6)=>async o=>{const b=await ev(o,([s,n])=>[...document.querySelectorAll(s)].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.top>70&&r.bottom<innerHeight}).slice(0,n).map(e=>{const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]}),[sel,n]);o.hits=b.length;for(const[x,y]of b){await o.p.mouse.move(x,y);await sl(o,120)}};
+const click=sel=>async o=>{await o.p.locator(sel).filter({visible:true}).first().click({timeout:3000});await sl(o,350)};
+const seq=(...f)=>async o=>{for(const g of f)await g(o)};
+const drag=(o,hOnly)=>async()=>{};
+const resize=async o=>{for(let i=1;i<=15;i++){await o.size(o.w-i*24,o.h-i*8);await sl(o,33)}};
+const unresize=o=>o.size(o.w,o.h);
+const A=[];const add=(pg,name,form,n,fn,wait=600,reset)=>A.push({pg,name,form,n,fn,wait,reset});
+const PAGES=['login','onboarding','rotation','home','caselogs','admin','fellowship','heatmap'];
+for(const pg of PAGES){
+ add(pg,'resize drag','desk',15,resize,700,unresize);
+ add(pg,'theme toggle','desk',1,async o=>{pg==='login'||pg==='onboarding'?await ev(o,()=>toggleTheme()):await click('.theme-toggle')(o)},700);
+ add(pg,'rotate phone','phone',2,async o=>{await o.size(o.h,o.w);await sl(o,600);await o.size(o.w,o.h)},600);
+ add(pg,'URL bar collapse','phone',14,async o=>{for(let i=1;i<=7;i++){await o.size(o.w,o.h-i*8);await sl(o,20)}for(let i=6;i>=0;i--){await o.size(o.w,o.h-i*8);await sl(o,20)}},400);
+ add(pg,'touch scroll','phone',1,async o=>{await o.c.send('Input.synthesizeScrollGesture',{x:300,y:600,yDistance:-1500,speed:2000,gestureSourceType:'touch'})},300,o=>ev(o,()=>scrollTo(0,0)));
+}
+add('rotation','search box click (Ctrl+K)','desk',1,async o=>{await o.p.click('.nav-search')},400);
+add('login','type email','desk',18,type('#login-email','netid@arizona.edu.'));
+add('login','submit->confirm','desk',1,async o=>{await o.p.fill('#login-email','a@arizona.edu');await o.p.click('#login-submit-btn');await sl(o,1700)},400,o=>ev(o,()=>{backToLoginForm()}));
+add('onboarding','type name','desk',14,type('#onb-name','Dr. Jane Smith'));
+add('onboarding','Continue x4','desk',4,async o=>{for(let i=0;i<4;i++){await o.p.locator('.onb-continue').filter({visible:true}).click();await sl(o,200)}},500,o=>ev(o,()=>onbGoTo(1)));
+add('onboarding','PD toggle','desk',2,async o=>{await o.p.click('#onb-pd-toggle');await sl(o,250);await o.p.click('#onb-pd-toggle')},500);A[A.length-1].pre=o=>ev(o,()=>onbGoTo(5));A[A.length-1].reset=o=>ev(o,()=>onbGoTo(1));
+add('rotation','nav dropdowns hover','desk',4,async o=>{await hover('XX')(o);for(const e of await o.p.locator('nav .nav-btn, nav .service-btn').all()){if(await e.isVisible()){await e.hover();await sl(o,220)}}await o.p.mouse.move(900,500)},400);
+add('rotation','chart hover','desk',12,async o=>{const r=await o.p.locator('#chart-rot-trend').boundingBox();if(!r)return;await o.p.locator('#chart-rot-trend').scrollIntoViewIfNeeded();const q=await o.p.locator('#chart-rot-trend').boundingBox();for(let i=1;i<=12;i++){await o.p.mouse.move(q.x+q.width*i/13,q.y+q.height/2);await sl(o,60)}},500,o=>ev(o,()=>scrollTo(0,0)));
+add('home','hover cards/rows','desk',6,hover('#page-home .card, #page-home .list-row, #page-home .guide-card'));
+add('home','list/grid switch','desk',2,async o=>{const b=o.p.locator('#page-home .view-btn');await b.nth(1).click();await sl(o,250);await b.nth(0).click()},500);
+add('home','sidebar toggle','desk',2,async o=>{await click('#sb-home .sb-toggle')(o);await click('#sb-home .sb-toggle')(o)},300);
+add('caselogs','type procedure','desk',28,type('#f-proc','Laparoscopic cholecystectomy'));
+add('caselogs','type notes','desk',28,async o=>{await ev(o,()=>{const s=document.getElementById('form-secondary');if(s)s.style.display=''});await type('#f-notes','Difficult Calot dissection ok')(o)});
+add('caselogs','dictation open/close','desk',2,async o=>{await ev(o,()=>openDictation());await sl(o,300);await ev(o,()=>closeDictation(true))},500);
+add('caselogs','EPA modal open/close','desk',2,async o=>{await ev(o,()=>showEpaModal('Lap chole','SJ','2026-03-01'));await sl(o,300);await ev(o,()=>closeEpaModal(false))},500);
+add('caselogs','log type switch','desk',2,async o=>{await o.p.click('#toggle-bedside');await sl(o,250);await o.p.click('#toggle-operative')},500);
+add('caselogs','submit case','desk',1,async o=>{await ev(o,()=>{document.getElementById('f-proc').value='Hernia';document.getElementById('f-role').value='SJ';submitCase()})},900);
+add('caselogs','row hover','desk',6,async o=>{await ev(o,()=>document.querySelector('.cases-table').scrollIntoView({block:'center'}));await sl(o,100);await hover('.cases-table tbody tr')(o)},400,o=>ev(o,()=>scrollTo(0,0)));
+add('caselogs','trend chart hover','desk',12,async o=>{await o.p.locator('#chart-trend').scrollIntoViewIfNeeded();const q=await o.p.locator('#chart-trend').boundingBox();for(let i=1;i<=12;i++){await o.p.mouse.move(q.x+q.width*i/13,q.y+q.height*.7);await sl(o,60)}},500,o=>ev(o,()=>scrollTo(0,0)));
+add('admin','tab switches','desk',3,async o=>{const t=o.p.locator('.admin-tab');for(const i of [1,2,0]){if(i<await t.count())await t.nth(i).click();await sl(o,200)}},400);
+add('admin','row hover','desk',6,hover('.gl-row, .dir-table tbody tr'));
+add('fellowship','row/card hover','desk',6,hover('#page-fellowship .panel *'));
+add('heatmap','cell hover','desk',8,async o=>{await ev(o,()=>scrollTo(0,500));await sl(o,100);await hover('#page-heatmap [style*="border-radius: 10px"]',8)(o)},400,o=>ev(o,()=>scrollTo(0,0)));
+exports.A=A;
